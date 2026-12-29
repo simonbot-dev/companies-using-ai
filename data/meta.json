@@ -1,0 +1,53 @@
+{
+ "day": "2026-12-29",
+ "since": "2026-12-29",
+ "companies": 400,
+ "withAi": 207,
+ "pages": 377,
+ "db_bytes": 11132928,
+ "last_runs": [
+  {
+   "job": "collect",
+   "at": "2026-12-29T16:20:04.489413+00:00",
+   "ok": null,
+   "stats": {
+    "day": "2026-12-29",
+    "todo": 2433
+   },
+   "note": null
+  },
+  {
+   "job": "universe",
+   "at": "2026-12-29T16:18:02.257221+00:00",
+   "ok": true,
+   "stats": {
+    "sec": 10301,
+    "left": 34,
+    "added": 568,
+    "moved": 0,
+    "wikidata": [
+     5076,
+     3507,
+     1690
+    ],
+    "companies": 2433
+   },
+   "note": null
+  },
+  {
+   "job": "universe",
+   "at": "2026-12-29T16:14:02.610776+00:00",
+   "ok": true,
+   "stats": {
+    "sec": 10301,
+    "left": 0,
+    "added": 1899,
+    "index": 3507,
+    "moved": 0,
+    "wikidata": 5076,
+    "companies": 1900
+   },
+   "note": null
+  }
+ ]
+}

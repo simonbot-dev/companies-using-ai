@@ -1,0 +1,401 @@
+ticker,exchange,name,domain,country,cik,wikidata,indexes,ai_vendors,ai_crawlers_blocked,blocks_all_crawlers,llms_txt
+DIBS,Nasdaq,1stDibs,1stdibs.com,United States,1600641,Q85727745,,anthropic|cursor,ClaudeBot,false,false
+VNET,Nasdaq,21Vianet,21vianet.com,People's Republic of China,1508475,Q25230554,,,,,
+III,London Stock Exchange,3i,3i.com,United Kingdom,,Q229764,FTSE 100,openai|perplexity,,false,false
+MMM,NYSE,3M,3m.com,United States,66740,Q159433,Dow Jones|S&P 500,,,,
+EGHT,Nasdaq,8x8,8x8.com,United States,1023731,Q4645515,,,,,
+AOS,NYSE,A. O. Smith,aosmith.com,United States,91142,Q4648219,S&P 500,,,false,false
+ATEN,NYSE,A10 Networks,a10networks.com,United States,1580808,Q16157155,,openai,,false,true
+AAON,Nasdaq,AAON,aaon.com,United States,824142,Q286214,,,,false,false
+AIR,NYSE,AAR Corp,aarcorp.com,United States,1750,Q4649932,,,,false,false
+ABBN,SIX Swiss Exchange,ABB Group,global.abb,Switzerland,,Q52825,SMI,,,false,
+ABT,NYSE,Abbott Laboratories,abbott.com,United States,1800,Q306764,S&P 500,anthropic|openai,,false,false
+ABBV,NYSE,AbbVie,abbvie.com,United States,1551152,Q14662364,S&P 500,anthropic,,,
+ANF,NYSE,Abercrombie & Fitch,abercrombie.com,United States,1018840,Q319344,,,,false,false
+ABM,NYSE,ABM Industries,abm.com,United States,771497,Q4650338,,anthropic|openai,,false,true
+ABDN,London Stock Exchange,Abrdn,aberdeenplc.com,United Kingdom,,Q54621936,FTSE 100,anthropic,,false,
+ACAD,Nasdaq,Acadia Pharmaceuticals,acadia-pharm.com,United States,1070494,Q4671580,,openai,,,false
+AKR,NYSE,Acadia Realty Trust,acadiarealty.com,,899629,Q4671583,,anthropic,,false,
+ACN,NYSE,Accenture,accenture.com,Republic of Ireland,1467373,Q338825,S&P 500,anthropic|heygen|mistral,,false,false
+ACXIF,OTC Markets Group,Acciona,acciona.com,Spain,,Q339142,IBEX 35,anthropic|kiro,,false,true
+TLPH,Nasdaq,AcelRx Pharmaceuticals (United States),acelrx.com,United States,1427925,Q30270758,,,,false,false
+ACIW,Nasdaq,ACI Worldwide,aciworldwide.com,Republic of Ireland,935036,Q4650685,,anthropic,,false,true
+ACKB,Euronext Brussels,Ackermans & van Haaren,avh.be,Belgium,,Q341828,BEL 20,anthropic|openai,,,
+ACU,NYSE,Acme United Corporation,acmeunited.com,United States,2098,Q4674406,,,,false,false
+ACFN,Nasdaq,Acorn Energy,acornenergy.com,,880984,Q4674547,,,,false,true
+AYI,NYSE,Acuity Brands,acuitybrands.com,,1144215,Q4677870,,cursor,,,
+ADX,NYSE,Adams Express Company,adamsfunds.com,,2230,Q4680345,,,,false,false
+ADPT,Nasdaq,Adaptive Biotechnologies,adaptivebiotech.com,United States,1478320,Q30283420,,anthropic,,false,false
+ADS,Frankfurt Stock Exchange,Adidas,adidas.com,Germany,,Q3895,DAX|EURO STOXX 50,,,,
+ADNT,NYSE,Adient,adient.com,United States,1670541,Q26832896,,,,false,false
+ADMA,Nasdaq,ADMA Biologics (United States),admabiologics.com,United States,1368514,Q30260263,,,,false,false
+ADM,London Stock Exchange,Admiral Group,admiralgroup.co.uk,United Kingdom,,Q267417,FTSE 100,anthropic|openai,,,
+ADBE,Nasdaq,Adobe,adobe.com,United States,796343,Q11463,S&P 500,anthropic|openai,,false,true
+ADP,Nasdaq,ADP,adp.com,United States,8670,Q489080,S&P 500,anthropic|openai,,false,
+ADT,NYSE,ADT Inc.,adt.com,United States,1703056,Q290680,,,,,
+ADTN,Nasdaq,Adtran,adtran.com,United States,926282,Q4651203,,anthropic,,false,true
+AAP,NYSE,Advance Auto Parts,advanceautoparts.com,United States,1158449,Q4686051,,,,,false
+WMS,NYSE,Advanced Drainage Systems,adspipe.com,United States,1604028,Q60745531,,,,false,false
+ADYEN,Euronext Amsterdam,Adyen,adyen.com,Netherlands,,Q4686934,AEX|EURO STOXX 50,anthropic|openai|windsurf,,false,true
+ACM,NYSE,AECOM,aecom.com,United States,868857,Q2825507,,anthropic|cursor,,false,false
+AED,Euronext Brussels,Aedifica,aedifica.eu,Belgium,,Q115167299,BEL 20,,,false,false
+SYRE,Nasdaq,Aeglea BioTherapeutics,aegleabio.com,United States,1636282,Q45133036,,,,false,false
+AENA,Madrid Stock Exchange,Aena,aena.es,Spain,,Q19826726,IBEX 35,,,false,false
+AVAV,Nasdaq,AeroVironment,avinc.com,United States,1368622,Q919300,,,,false,false
+AEMD,Nasdaq,Aethlon Medical,aethlonmedical.com,United States,882291,Q4688714,,,,false,false
+AMG,NYSE,Affiliated Managers Group,amg.com,United States,1004434,Q25775,,anthropic,,false,false
+AFRM,Nasdaq,Affirm,affirm.com,United States,1820953,Q65085822,,anthropic|openai|cursor|decagon,,false,false
+AFL,NYSE,Aflac,aflac.com,United States,4977,Q26311,S&P 500,,,false,true
+AGS,Euronext Brussels,Ageas,ageas.com,Belgium,,Q392338,BEL 20,anthropic,,false,false
+AGEN,Nasdaq,Agenus,agenusbio.com,United States,1098972,Q4692116,,anthropic,,false,false
+A,NYSE,Agilent Technologies,agilent.com,United States,1090872,Q393762,S&P 500,anthropic,,false,
+AGYS,Nasdaq,Agilysys,agilysys.com,United States,78749,Q17510106,,anthropic|openai|cursor|gc-ai,,false,false
+AGIO,Nasdaq,Agios Pharmaceuticals,agios.com,United States,1439222,Q16824426,,,,false,false
+AGNC,Nasdaq,AGNC Investment Corp.,agnc.com,United States,1423689,Q106238899,,anthropic|gc-ai,,false,true
+API,Nasdaq,"Agora, Inc.",agora.io,,1802883,Q106309492,,anthropic,,false,true
+AIV,NYSE,Aimco,aimco.com,United States,922864,Q293796,,,,false,false
+AI,Euronext Paris,Air Liquide,airliquide.com,Canada,,Q407448,CAC 40|EURO STOXX 50,read-ai,,false,false
+APD,NYSE,Air Products & Chemicals,airproducts.com,United States,2969,Q407744,S&P 500,,,,
+ABNB,Nasdaq,Airbnb,airbnb.com,United States,1559720,Q63327,,anthropic|openai,Applebot-Extended|ClaudeBot|GPTBot,false,false
+AIR,Euronext Paris,Airbus,airbus.com,Netherlands,,Q2311,CAC 40|DAX|EURO STOXX 50,,Bytespider,false,
+AIXA,Frankfurt Stock Exchange,Aixtron SE,aixtron.com,Germany,,Q411528,MDAX|TecDAX,windsurf,,false,false
+AKAM,Nasdaq,Akamai Technologies,akamai.com,United States,1086222,Q415598,S&P 500,anthropic|openai,,,
+ALG,NYSE,Alamo Group,alamo-group.com,United States,897077,Q21198484,,,,false,false
+AGI,NYSE,Alamos Gold,alamosgold.com,Canada,1178819,Q105760370,,,,false,false
+ALK,NYSE,Alaska Air Group,alaskaair.com,United States,766421,Q4033665,S&P 500,anthropic|openai|krisp,Bytespider|CCBot,false,false
+ALB,NYSE,Albemarle Corporation,albemarle.com,United States,915913,Q127074,S&P 500,anthropic|openai,,false,true
+ACI,NYSE,Albertsons,albertsonscompanies.com,United States,1646972,Q2831861,,,,false,false
+AA,NYSE,Alcoa,alcoa.com,United States,1675149,Q135325,,,,false,false
+ALC,NYSE,Alcon,alcon.com,Switzerland,1167379,Q684825,SMI,,,false,false
+ALEC,Nasdaq,Alector (United States),alector.com,United States,1653087,Q61934361,,anthropic|openai|perplexity,,false,false
+ALX,NYSE,Alexander's,alx-inc.com,United States,3499,Q4718099,,,,false,false
+ARE,NYSE,Alexandria Real Estate Equities,are.com,United States,1035443,Q48739877,S&P 500,openai,,false,false
+BABA,NYSE,Alibaba Group,alibabagroup.com,People's Republic of China,1577552,Q1359568,,,,,false
+ALGN,Nasdaq,Align Technology,aligntech.com,United States,1097149,Q30272258,S&P 500,cursor|kiro,,false,false
+ALKT,Nasdaq,Alkami Technology,alkami.com,United States,1529274,Q140366484,,anthropic|openai,,false,
+ATI,NYSE,Allegheny Technologies,atimetals.com,United States,1018963,Q1361648,,,,,false
+ALLE,NYSE,Allegion,allegion.com,Republic of Ireland,1579241,Q16738121,S&P 500,anthropic,,false,false
+ALGM,Nasdaq,Allegro MicroSystems,allegromicro.com,United States,866291,Q18616140,,anthropic|openai,,false,false
+BFH,NYSE,Alliance Data,alliancedata.com,United States,1101215,Q2837996,,,,,false
+LNT,Nasdaq,Alliant Energy,alliantenergy.com,United States,352541,Q4732492,S&P 500,,,false,false
+ALV,Frankfurt Stock Exchange,Allianz SE,allianz.com,Germany,,Q487292,DAX|EURO STOXX 50,anthropic,,false,false
+ALL,NYSE,Allstate,allstate.com,United States,899051,Q2645636,S&P 500,anthropic|openai|cursor,,,
+ALLY,NYSE,Ally Financial,ally.com,United States,40729,Q2032800,,,Applebot-Extended|Bytespider|CCBot|ClaudeBot|GPTBot|anthropic-ai|cohere-ai,false,true
+ALNY,Nasdaq,Alnylam Pharmaceuticals,alnylam.com,United States,1178670,Q16974682,,,,false,false
+GOOGL,Nasdaq,Alphabet Inc.,abc.xyz,United States,1652044,Q20800404,S&P 500,,,false,false
+ALO,Euronext Paris,Alstom,alstom.com,France,,Q309084,CAC 40,,,false,false
+MO,NYSE,Altria,altria.com,United States,764180,Q445007,S&P 500,,,false,false
+AMS,Madrid Stock Exchange,Amadeus IT Group,amadeus.com,Spain,,Q696061,EURO STOXX 50|IBEX 35,anthropic|lovable|kiro,,false,true
+AMRN,Nasdaq,Amarin Corporation,amarincorp.com,United States,897448,Q4740289,,,Meta-ExternalAgent,false,false
+AMZN,Nasdaq,Amazon,amazon.com,United States,1018724,Q3884,Dow Jones|S&P 500,heygen,Bytespider|CCBot|ChatGPT-User|Claude-SearchBot|Claude-User|ClaudeBot|DeepSeekBot|GPTBot|Google-Extended|Meta-ExternalAgent|MistralAI-User|OAI-SearchBot|Perplexity-User|PerplexityBot|cohere-ai,false,
+AMCR,NYSE,Amcor,amcor.com,Switzerland,1748790,Q460307,S&P 500,anthropic|openai,,false,true
+AMD,Nasdaq,AMD,amd.com,United States,2488,Q128896,S&P 500,anthropic|openai,,,
+DOX,Nasdaq,Amdocs,amdocs.com,Israel,1062579,Q460446,,openai,,,
+AEE,NYSE,Ameren,ameren.com,United States,1002910,Q462984,S&P 500,,,,
+AAL,Nasdaq,American Airlines Group,aa.com,United States,6201,Q4742937,S&P 500,anthropic,,false,false
+ABTC,Nasdaq,American Bitcoin,abtc.com,,1755953,Q136313093,,anthropic|openai|perplexity,,false,false
+AEO,NYSE,American Eagle Outfitters,ae.com,United States,919012,Q2842931,,cursor,,false,true
+AEP,Nasdaq,American Electric Power,aep.com,United States,4904,Q464092,S&P 500,,,false,false
+AXP,NYSE,American Express,americanexpress.com,United States,4962,Q194360,Dow Jones|S&P 500,,,,false
+AFG,NYSE,American Financial Group,afginc.com,United States,1042046,Q4743779,,,,,false
+AMH,NYSE,American Homes 4 Rent,americanhomes4rent.com,United States,1562401,Q20979194,,,,false,false
+AIG,NYSE,American International Group,aig.com,United States,5272,Q212235,S&P 500,anthropic,,false,false
+APEI,Nasdaq,"American Public Education, Inc.",apei.com,United States,1201792,Q21992261,,anthropic,,false,false
+AMT,NYSE,American Tower Corporation,americantower.com,United States,1053507,Q4745263,S&P 500,,,,
+AWK,NYSE,American Water Works,amwater.com,United States,1410636,Q467238,S&P 500,,,,
+COLD,NYSE,Americold Realty Trust,americold.com,United States,1455863,Q106237989,,,,false,true
+AMP,NYSE,Ameriprise Financial,ameriprise.com,United States,820027,Q2843129,S&P 500,,,false,true
+ABCB,NYSE,Ameris Bancorp,amerisbank.com,United States,351569,Q27150140,,,,false,true
+ASRV,Nasdaq,AmeriServ Financial,ameriserv.com,United States,707605,Q4742486,,,,false,false
+AME,NYSE,Ametek,ametek.com,United States,1037868,Q470317,S&P 500,anthropic,,,false
+AMGN,Nasdaq,Amgen,amgen.com,United States,318154,Q470517,Dow Jones|S&P 500,openai|cursor,,false,false
+AMKR,Nasdaq,Amkor Technology,amkor.com,United States,1047127,Q472536,,,,false,false
+AMRX,Nasdaq,"Amneal Pharmaceuticals, Inc.",amneal.com,United States,1723128,Q16996714,,anthropic,,false,false
+APH,NYSE,Amphenol,amphenol.com,United States,820313,Q474621,S&P 500,openai,,,
+AXR,NYSE,Amrep Corporation,amrepcorp.com,United States,6207,Q4748634,,,,false,false
+ADI,Nasdaq,Analog Devices,analog.com,United States,6281,Q484930,S&P 500,anthropic,,,
+ANGI,Nasdaq,Angie's List,angieslist.com,United States,1705110,Q4763176,,,,false,false
+BUD,NYSE,Anheuser-Busch InBev,ab-inbev.com,Belgium,1668717,Q128738,BEL 20|EURO STOXX 50,anthropic|openai|cursor|lovable,,false,false
+NLY,NYSE,Annaly Capital Management,annaly.com,United States,1043219,Q16828730,,anthropic,,,
+ANTA,Nasdaq,Antalpha Platform Holding Company,antalpha.com,Singapore,2044255,Q140361256,,openai,Bytespider|CCBot|ClaudeBot|GPTBot|anthropic-ai,false,true
+AR,NYSE,Antero Resources,anteroresources.com,United States,1433270,Q39046155,,,,false,false
+ANT,Nasdaq,Anthropic,anthropic.com,United States,2130357,Q116758847,,cursor,,false,false
+ANTO,London Stock Exchange,Antofagasta plc,antofagasta.co.uk,United Kingdom,,Q585150,FTSE 100,,,false,false
+AON,NYSE,Aon plc,aon.com,United Kingdom,315293,Q739518,S&P 500,anthropic|kiro,,,false
+APAM,Euronext Amsterdam,Aperam,aperam.com,Luxembourg,,Q6479764,BEL 20,,,false,
+APO,NYSE,Apollo Global Management,apollo.com,United States,1858681,Q619121,,anthropic|openai|cursor|perplexity,,false,false
+APPF,Nasdaq,AppFolio,appfolioinc.com,United States,1433195,Q25831370,,,,,false
+APPN,Nasdaq,Appian Corporation,appian.com,United States,1441683,Q56273983,,anthropic|openai,CCBot,false,false
+AAPL,Nasdaq,Apple Inc.,apple.com,United States,320193,Q312,Dow Jones|S&P 500,,,false,false
+AIT,NYSE,Applied Industrial Technologies,applied.com,United States,109563,Q4781544,,anthropic,,false,false
+AMAT,Nasdaq,Applied Materials,appliedmaterials.com,United States,6951,Q621610,S&P 500,,,,
+APTV,NYSE,Aptiv,aptiv.com,United Kingdom,1521332,Q643626,S&P 500,,,false,false
+ARMK,NYSE,Aramark,aramark.com,Canada,1584509,Q625708,,anthropic|deepl,,false,false
+ABUS,Nasdaq,Arbutus Biopharma,arbutusbio.com,Canada,1447028,Q17747021,,,,false,false
+MT,NYSE,ArcelorMittal,arcelormittal.com,Spain,1243429,Q27893,CAC 40|IBEX 35,,,,
+ACGL,Nasdaq,Arch Capital Group,archcapgroup.com,United Kingdom,947484,Q28155430,S&P 500,,,,false
+ACHR,NYSE,Archer Aviation,archer.com,United States,1824502,Q109369035,,anthropic|openai,,false,false
+ADM,NYSE,Archer Daniels Midland,adm.com,United States,7084,Q632694,S&P 500,anthropic,,false,true
+RCUS,NYSE,Arcus Biosciences,arcusbio.com,,1724521,Q113503877,,anthropic,,false,true
+ARDX,Nasdaq,Ardelyx (United States),ardelyx.com,United States,1437402,Q50039488,,anthropic|openai,,false,false
+ARDT,NYSE,Ardent Health Services,ardenthealth.com,United States,1756655,Q22021754,,,,false,false
+ARGX,Nasdaq,Argenx SE,argenx.com,Belgium,1697862,Q63152908,BEL 20,anthropic|perplexity,,false,false
+ARBK,Nasdaq,Argo Blockchain,argoblockchain.com,,1841675,Q111821048,,anthropic,,false,false
+ANET,NYSE,Arista Networks,arista.com,United States,1596532,Q2861324,S&P 500,anthropic|openai|cursor,,false,false
+ARLO,NYSE,"Arlo Technologies, Inc.",arlo.com,United States,1736946,Q60740820,,anthropic|openai|cursor,,,
+AWI,NYSE,Armstrong World Industries,armstrongceilings.com,United States,7431,Q689446,,anthropic|openai|cursor,,false,false
+ARW,NYSE,Arrow Electronics,arrow.com,United States,7536,Q2059537,,,,,
+AROW,Nasdaq,Arrow Financial Corporation,arrowfinancial.com,United States,717538,Q58606588,,,,,
+ARWR,Nasdaq,Arrowhead Pharmaceuticals,arrowheadpharma.com,United States,879407,Q113530745,,anthropic|openai,,false,false
+AJG,NYSE,Arthur J. Gallagher & Co.,ajg.com,United States,354190,Q4799191,S&P 500,,,false,false
+APAM,NYSE,Artisan Partners,artisanpartners.com,United States,1517302,Q41590812,,anthropic,,,false
+ARVN,Nasdaq,Arvinas (United States),arvinas.com,United States,1655759,Q61934485,,anthropic|openai,,false,false
+ABG,NYSE,Asbury Automotive Group,asburyauto.com,United States,1144980,Q4803735,,openai,,,
+ASND,Nasdaq,Ascendis Pharma (Denmark),ascendispharma.com,Denmark,1612042,Q104479983,,,,false,false
+ASH,NYSE,Ashland Inc.,ashland.com,United States,1674862,Q725634,,,,,
+ASML,Nasdaq,ASML Holding,asml.com,Netherlands,937966,Q297879,EURO STOXX 50,,,false,false
+ASB,NYSE,Associated Banc-Corp,associatedbank.com,United States,7789,Q4809155,,anthropic,,false,false
+ABF,London Stock Exchange,Associated British Foods,abf.co.uk,United Kingdom,,Q117059,FTSE 100,,,,
+AIZ,NYSE,Assurant,assurant.com,United States,1267238,Q4810399,S&P 500,anthropic|openai|read-ai,,false,false
+1AST,Frankfurt Stock Exchange,Asta Energy Solutions,astagroup.com,Austria,,Q140314995,SDAX,anthropic,,false,false
+AZN,NYSE,AstraZeneca,astrazeneca.com,Sweden,901832,Q731938,FTSE 100,anthropic|deepl,,,
+ASTC,Nasdaq,Astrotech Corporation,astrotechcorp.com,United States,1001907,Q59507,,,,false,false
+ASUR,Nasdaq,Asure Software,asuresoftware.com,United States,884144,Q4811929,,anthropic,,false,true
+T,NYSE,AT&T,att.com,United States,732717,Q35476,S&P 500,anthropic|openai|windsurf,,false,true
+ATRA,Nasdaq,"Atara Biotherapeutics, Inc.",atarabio.com,United States,1604464,Q21874220,,,,false,false
+ATH-PA,NYSE,Athene Holding,athene.com,United States,1527469,Q106238577,,anthropic|openai|cursor,,false,true
+ATNI,Nasdaq,Atlantic Tele-Network,atni.com,United States,879585,Q4816569,,,,false,false
+MCRI,Nasdaq,Atlantis Casino Resort Spa,atlantiscasino.com,United States,907242,Q4816705,,,,false,
+TEAM,Nasdaq,Atlassian,atlassian.com,Australia,1650372,Q757307,,anthropic|openai|cursor|krisp,,false,true
+ATO,NYSE,Atmos Energy,atmosenergy.com,United States,731802,Q4817084,S&P 500,,,false,false
+ATOS,Nasdaq,Atossa Therapeutics (United States),atossatherapeutics.com,United States,1488039,Q107517747,,,,,
+ATRC,Nasdaq,AtriCure (United States),atricure.com,United States,1323885,Q30256881,,anthropic|openai,,false,false
+ATYR,Nasdaq,aTyr Pharma,atyrpharma.com,United States,1339970,Q30286352,,,,false,false
+AUBN,Nasdaq,Auburn National Bancorporation,auburnbank.com,United States,750574,Q16162525,,anthropic,,false,false
+ACB,Nasdaq,Aurora Cannabis,auroramj.com,,1683541,Q47500199,,,,,
+AUR,Nasdaq,Aurora Innovation,aurora.tech,United States,1828108,Q101606525,,anthropic|lovable,,false,false
+ANZ,Australian Securities Exchange,Australia and New Zealand Banking Group,anz.co.nz,Australia,,Q714641,S&P/ASX 200,,,false,false
+AG1,Frankfurt Stock Exchange,AUTO1 Group,auto1-group.com,Germany,,Q47457075,MDAX,,,false,
+ADSK,Nasdaq,Autodesk,autodesk.com,United States,769397,Q628051,S&P 500,anthropic|openai|cursor|kiro,,,
+ALV,NYSE,Autoliv,autoliv.com,Sweden,1034670,Q787044,,cursor,,,
+AN,NYSE,AutoNation,autonation.com,United States,350698,Q784804,,anthropic,,,
+AUTO,London Stock Exchange,Autotrader Ltd,autotrader.co.uk,United Kingdom,,Q4826130,FTSE 100,openai,,false,false
+AZO,NYSE,AutoZone,autozone.com,United States,866787,Q4826087,S&P 500,,,false,true
+AVTR,NYSE,Avantor,avantorsciences.com,,1722482,Q104842834,,anthropic|openai,,false,false
+AVPT,Nasdaq,AvePoint,avepoint.com,United States,1777921,Q4827929,,anthropic,,false,true
+AVY,NYSE,Avery Dennison,avery.com,United States,8818,Q790650,S&P 500,anthropic,,false,true
+AVV,London Stock Exchange,AVEVA,aveva.com,United Kingdom,,Q847869,FTSE 100,,,false,true
+AVNW,Nasdaq,Aviat Networks,aviatnetworks.com,United States,1377789,Q4828605,,,,false,false
+CAR,Nasdaq,Avis Budget Group,avisbudgetgroup.com,United States,723612,Q2874395,,,,false,false
+AVA,NYSE,Avista,myavista.com,United States,104918,Q4828988,,,,false,false
+RCEL,Nasdaq,Avita Medical,avitamedical.com,Australia,1762303,Q4828994,,anthropic|openai,,false,true
+AV.,London Stock Exchange,Aviva,aviva.com,United Kingdom,,Q791179,FTSE 100,anthropic|openai,,,
+AVT,Nasdaq,Avnet,avnet.com,United States,8858,Q4829076,,,,,
+CS,Euronext Paris,AXA,axa.com,France,,Q160054,CAC 40|EURO STOXX 50,openai|lovable,,false,false
+AXTA,NYSE,Axalta Coating Systems,axaltacs.com,United States,1616862,Q26215536,,anthropic,,false,false
+ACLS,Nasdaq,Axcelis Technologies,axcelis.com,United States,1113232,Q4830196,,anthropic,,false,false
+AX,NYSE,Axos Financial,bofiholding.com,United States,1299709,Q4937270,,,,,
+AZE,Euronext Brussels,Azelis Group,azelis.com,Belgium,,Q115167314,BEL 20,anthropic|lovable,,false,false
+BGS,NYSE,B&G Foods,bgfoods.com,United States,1278027,Q54953653,,,,false,
+BME,London Stock Exchange,B&M,bmstores.co.uk,United Kingdom,,Q4836931,FTSE 100,anthropic,,false,true
+BW,NYSE,Babcock & Wilcox,babcock.com,United States,1630805,Q797609,,,,false,false
+BA.,London Stock Exchange,BAE Systems,baesystems.com,United Kingdom,,Q739416,FTSE 100,,,false,false
+BIDU,Nasdaq,Baidu,baidu.com,People's Republic of China,1329099,Q14772,,,,true,
+BKR,Nasdaq,Baker Hughes,bakerhughes.com,United States,1701605,Q804353,S&P 500,,,false,false
+BALL,NYSE,Ball Corporation,ball.com,United States,9389,Q4034815,S&P 500,anthropic,,,
+BALY,NYSE,Bally's Corporation,ballys.com,United States,1747079,Q65062134,,anthropic|openai|cursor,,false,false
+BLON,SIX Swiss Exchange,Bâloise,baloise.de,Switzerland,,Q457912,SMI,anthropic,,false,false
+BBTX,Nasdaq,Bambusa Therapeutics,bambusatx.com,,2044950,Q142370845,,,,false,false
+BANF,Nasdaq,BancFirst,bancfirst.bank,United States,760498,Q4854030,,anthropic,,false,false
+BBVA,NYSE,Banco Bilbao Vizcaya Argentaria,bbva.com,Spain,842180,Q806189,EURO STOXX 50|IBEX 35,anthropic|openai,,false,false
+BCH,NYSE,Banco de Chile,bancochile.cl,Chile,1161125,Q2882085,,,,,
+BLX,NYSE,Banco Latinoamericano de Comercio Exterior,bladex.com,,890541,Q25104482,,anthropic|openai,,false,false
+BSBR,NYSE,Banco Santander (Brasil),santander.com.br,Brazil,1471055,Q2882087,,,,,
+BAND,Nasdaq,Bandwidth.com,bandwidth.com,,1514416,Q4854759,,anthropic|openai|cursor,,,
+BAC,NYSE,Bank of America,bankofamerica.com,United States,70858,Q487907,S&P 500,,,false,false
+BOH,NYSE,Bank of Hawaii,boh.com,United States,46195,Q4856124,,,,,
+BMO,NYSE,Bank of Montreal,bmo.com,Canada,927971,Q806693,,anthropic,,,
+OZK,Nasdaq,Bank OZK,ozk.com,United States,1569650,Q20708654,,,,false,false
+BKNIY,OTC Markets Group,Bankinter,bankinter.com,Spain,,Q806808,IBEX 35,anthropic|openai,,,
+BKU,NYSE,BankUnited,bankunited.com,United States,1504008,Q4855887,,anthropic,,,
+BCS,NYSE,Barclays,barclays.co.uk,United Kingdom,312069,Q245343,FTSE 100,,,false,false
+BDEV,London Stock Exchange,Barratt Developments,barrattdevelopments.co.uk,United Kingdom,,Q591090,FTSE 100,,,,
+BAS,Frankfurt Stock Exchange,BASF,basf.com,Germany,,Q9401,DAX|EURO STOXX 50,anthropic,,false,false
+BSET,Nasdaq,Bassett Furniture,bassettfurniture.com,United States,10329,Q4868109,,anthropic,,false,false
+BBWI,NYSE,Bath & Body Works,bathandbodyworks.com,United States,701985,Q931354,S&P 500,,,false,
+BAX,NYSE,Baxter International,baxter.com,United States,10456,Q761965,S&P 500,,Amazonbot|Applebot-Extended|Bytespider|CCBot|ClaudeBot|GPTBot|Google-Extended|Meta-ExternalAgent|anthropic-ai|cohere-ai,false,
+BAYN,Frankfurt Stock Exchange,Bayer,bayer.com,Germany,,Q152051,DAX|EURO STOXX 50,anthropic|perplexity,,,
+BCE,NYSE,BCE Inc.,bce.ca,Canada,718940,Q24525746,,,,false,false
+BBGI,Nasdaq,Beasley Broadcast Group,bbgi.com,United States,1099160,Q4876829,,,,false,false
+BDX,NYSE,Becton Dickinson,bd.com,United States,10795,Q813780,S&P 500,anthropic|fireflies,,false,true
+BEI,Frankfurt Stock Exchange,Beiersdorf,beiersdorf.com,Germany,,Q201691,DAX,,,false,false
+BDC,NYSE,Belden Incorporated,belden.com,United States,913142,Q815327,,cursor,,false,false
+BHE,NYSE,Benchmark Electronics,bench.com,United States,863436,Q4886950,,,,false,true
+BSP,Nasdaq,Bending Spoons,bendingspoons.com,Italy,2004711,Q96314827,,anthropic|openai|cursor,,false,false
+BKG,London Stock Exchange,Berkeley Group Holdings,berkeleygroup.co.uk,United Kingdom,,Q4892023,FTSE 250,,,,false
+BBT,NYSE,Berkshire Bank,berkshirebank.com,United States,1108134,Q48976878,,,,,
+BRK-B,NYSE,Berkshire Hathaway,berkshirehathaway.com,United States,1067983,Q217583,S&P 500,,,false,false
+BBY,NYSE,Best Buy,bestbuy.com,United States,764478,Q533415,S&P 500,anthropic|openai,,false,false
+BYND,Nasdaq,Beyond Meat,beyondmeat.com,United States,1655210,Q18205509,,anthropic|openai,,false,false
+BGC,Nasdaq,BGC Partners,bgcg.com,United States,1094831,Q4835545,,anthropic|openai|cursor|perplexity,Amazonbot|Applebot-Extended|Bytespider|CCBot|ClaudeBot|GPTBot|Google-Extended|Meta-ExternalAgent|anthropic-ai|cohere-ai,false,
+BHP,Australian Securities Exchange,BHP Group,bhp.com,Australia,,Q625713,FTSE 100|S&P/ASX 200,openai,,,
+BCYC,Nasdaq,Bicycle Therapeutics (United Kingdom),bicycletherapeutics.com,United Kingdom,1761612,Q104480022,,,,false,false
+BH-A,NYSE,Biglari Holdings Inc.,biglariholdings.com,United States,1726173,Q4906978,,,,false,false
+BILL,NYSE,"Bill.com, LLC",bill.com,United States,1786352,Q18205529,,,,false,true
+BIO,NYSE,Bio-Rad Laboratories,bio-rad.com,United States,12208,Q2904022,S&P 500,anthropic,,,
+BCRX,Nasdaq,BioCryst Pharmaceuticals,biocryst.com,United States,882796,Q4914611,,anthropic,,false,true
+BIIB,Nasdaq,Biogen,biogen.com,United States,875045,Q864338,S&P 500,,,false,true
+BMRN,Nasdaq,BioMarin Pharmaceutical,biomarin.com,United States,1048477,Q4914632,,,,false,false
+BNTX,Nasdaq,BioNTech,biontech.de,Germany,1776985,Q30256699,,,,,false
+BTDR,Nasdaq,Bitdeer,bitdeer.com,Singapore,1899123,Q133042901,,anthropic|cursor,,false,false
+BMNR,NYSE,BitMine Immersion,bitminetech.io,,1829311,Q137983503,,anthropic,,false,false
+BJRI,Nasdaq,BJ's Restaurant & Brewery,bjsrestaurants.com,United States,1013488,Q4835755,,,,false,true
+HZN,NYSE,Black Hills Corporation,blackhillscorp.com,United States,1130464,Q880296,,,,,
+BLKB,Nasdaq,Blackbaud,blackbaud.com,United States,1280058,Q4922539,,anthropic|openai|krisp,,false,false
+BB,NYSE,BlackBerry,blackberry.com,Canada,1070235,Q502121,S&P/TSX 60,anthropic|cursor,,false,false
+BL,Nasdaq,BlackLine,blackline.com,United States,1666134,Q28222794,,anthropic|cursor,,false,true
+BX,NYSE,Blackstone Inc.,blackstone.com,United States,1393818,Q880942,,anthropic|openai|cursor|factory,,,
+XYZ,NYSE,"Block, Inc.",block.xyz,United States,1512673,Q110778747,,anthropic|openai,,false,false
+BLMN,Nasdaq,Bloomin' Brands,bloominbrands.com,United States,1546417,Q4928282,,,,false,false
+OWL,NYSE,Blue Owl Capital,blueowlcapitalcorporation.com,United States,1823945,Q114795591,,,,false,false
+BMW3,Frankfurt Stock Exchange,BMW,bmw.com,Germany,,Q26678,DAX|EURO STOXX 50,,,,
+BNP,Euronext Paris,BNP Paribas,group.bnpparibas,France,,Q499707,CAC 40|EURO STOXX 50,,,,
+BA,NYSE,Boeing,boeing.com,United States,12927,Q66,Dow Jones|S&P 500,,,false,false
+BOKF,Nasdaq,BOK Financial Corporation,bokf.com,United States,875357,Q2162158,,anthropic|openai,,,
+BKNG,Nasdaq,Booking Holdings,bookingholdings.com,United States,1075531,Q18674747,S&P 500,anthropic|openai,,false,false
+BWA,NYSE,BorgWarner,borgwarner.com,United States,908255,Q825943,S&P 500,anthropic,,false,false
+BXP,NYSE,Boston Properties,bxp.com,United States,1037540,Q4844439,S&P 500,,,false,false
+BSX,NYSE,Boston Scientific,bostonscientific.com,United States,885725,Q894585,S&P 500,,,false,false
+AATD,Nasdaq,Boundless Bio (United States),boundlessbio.com,United States,1782303,Q104481180,,anthropic|openai,,false,false
+EN,Euronext Paris,Bouygues,bouygues.com,France,,Q895325,CAC 40,,,,
+LUCK,NYSE,Bowlero Corporation,bowlero.com,,1840572,Q17102967,,anthropic,,false,true
+BOX,NYSE,Box,box.com,United States,1372612,Q4951483,,anthropic|openai|cursor,,false,
+BP,NYSE,BP,bp.com,United Kingdom,313807,Q152057,FTSE 100,cursor,,,true
+BRC,NYSE,Brady Corporation,bradycorp.com,United States,746598,Q897097,,anthropic,,,
+BWAY,Nasdaq,Brainsway Ltd.,brainsway.com,Israel,1505065,Q2913953,,openai,,false,false
+BDN,NYSE,Brandywine Realty Trust,brandywinerealty.com,United States,790816,Q4957288,,,,false,false
+RILY,Nasdaq,"BRC Group Holdings, Inc",brcgh.com,United States,1464790,Q108670343,,anthropic|openai,Amazonbot|Applebot-Extended|Bytespider|CCBot|ClaudeBot|GPTBot|Google-Extended|Meta-ExternalAgent|anthropic-ai|cohere-ai,false,false
+BNR,Frankfurt Stock Exchange,Brenntag,brenntag.com,Germany,,Q828445,DAX,,,,false
+BFAM,NYSE,Bright Horizons,brighthorizons.com,United States,1437578,Q4967421,,,,false,false
+BHF,Nasdaq,Brighthouse Financial,brighthousefinancial.com,United States,1685040,Q39052929,,,,,
+BRLT,Nasdaq,Brilliant Earth,brilliantearth.com,United States,1866757,Q16985286,,anthropic|openai|gc-ai,,,
+BCO,NYSE,Brink's,brinks.com,United States,78890,Q2902305,,,,false,false
+EAT,NYSE,Brinker International,brinker.com,United States,703351,Q917487,,,,false,false
+BMY,NYSE,Bristol-Myers Squibb,bms.com,United States,14272,Q266423,S&P 500,anthropic|openai,,false,false
+BTI,NYSE,British American Tobacco,bat.com,United Kingdom,1303523,Q856411,FTSE 100,,,false,true
+BLND,London Stock Exchange,British Land,britishland.com,United Kingdom,,Q919646,FTSE 100,,,false,false
+AVGO,Nasdaq,Broadcom,broadcom.com,United States,1730168,Q790060,S&P 500,,,false,false
+BR,NYSE,Broadridge Financial Solutions,broadridge.com,United States,1383312,Q4972280,S&P 500,openai,,false,true
+BYFC,Nasdaq,Broadway Federal Bank,broadwayfederalbank.com,United States,1001171,Q4972437,,,,,
+BNH,NYSE,Brookfield Corporation,brookfield.com,Canada,1001085,Q908324,,anthropic|openai|lovable,,false,false
+BPYPM,Nasdaq,Brookfield Property Partners,brookfield.com,Bermuda,1545772,Q24110304,,anthropic|openai|lovable,,false,false
+BEPC,NYSE,Brookfield Renewable,brookfieldrenewable.com,,1791863,Q4974587,,anthropic,,,false
+AZTA,Nasdaq,Brooks Automation,brooks.com,United States,933974,Q16985452,,,,false,false
+BRO,NYSE,Brown & Brown,bbinsurance.com,United States,79282,Q4976010,S&P 500,,,false,false
+BF-B,NYSE,Brown-Forman,brown-forman.com,United States,14693,Q392221,S&P 500,,,,false
+BC,NYSE,Brunswick Corporation,brunswick.com,United States,14930,Q994153,,anthropic,,false,false
+BT.A,London Stock Exchange,BT Group,bt.com,United Kingdom,,Q593786,FTSE 100,,,false,false
+BKE,NYSE,Buckle,buckle.com,United States,885245,Q4983306,,anthropic|openai,,false,false
+BVN,NYSE,Buenaventura,buenaventura.com,Peru,1013131,Q1001788,,,,false,false
+BBW,NYSE,Build-A-Bear Workshop,buildabear.com,United States,1113809,Q1002992,,,,,
+BLDR,NYSE,Builders FirstSource,bldr.com,United States,1316835,Q27686100,S&P 500,anthropic|lovable,,false,true
+BMBL,Nasdaq,Bumble,bumble.com,,1830043,Q21233433,,,,false,false
+BNZL,London Stock Exchange,Bunzl plc,bunzl.com,United Kingdom,,Q872718,FTSE 100,,,false,false
+BUR,NYSE,Burford Capital,burfordcapital.com,,1714174,Q24204272,,anthropic|openai|cursor,,false,false
+BNR,Nasdaq,Burning Rock Biotech (China),brbiotech.com,People's Republic of China,1792267,Q43896977,,,,,false
+BZFD,Nasdaq,BuzzFeed,buzzfeed.com,United States,1828972,Q5003490,,anthropic,Amazonbot|Applebot-Extended|Bytespider|CCBot|ClaudeBot|GPTBot|Meta-ExternalAgent|Perplexity-User|PerplexityBot|anthropic-ai|cohere-ai,false,false
+BWXT,NYSE,BWX Technologies,bwxt.com,United States,1486957,Q4836852,,openai,,false,true
+CHRW,Nasdaq,C. H. Robinson Worldwide,chrobinson.com,United States,1043277,Q931200,S&P 500,anthropic,,,
+AI,NYSE,C3.ai,c3.ai,United States,1577526,Q104081972,,anthropic|cursor,,false,false
+CCCC,Nasdaq,C4 Therapeutics (United States),c4therapeutics.com,United States,1662579,Q64142088,,,,false,false
+CBT,NYSE,Cabot Corporation,cabot-corp.com,United States,16040,Q750124,,,,,
+CACI,NYSE,CACI,caci.com,United States,16058,Q1022711,,openai,,false,false
+CDNS,Nasdaq,Cadence Design Systems,cadence.com,United States,813672,Q608776,S&P 500,anthropic|cursor,,,
+CZR,Nasdaq,Caesars Entertainment,caesars.com,United States,1590895,Q18636524,,anthropic|cursor,,false,false
+CSTE,Nasdaq,Caesarstone Sdot-Yam,caesarstone.com,Israel,1504379,Q1287771,,anthropic|openai,,false,
+CIXPF,OTC Markets Group,CaixaBank,caixabank.es,Spain,,Q847225,IBEX 35,,,false,false
+CALM,Nasdaq,Cal-Maine,calmainefoods.com,United States,16160,Q5018092,,,,false,true
+LSTA,Nasdaq,Caladrius Biosciences,caladrius.com,United States,320017,Q6994181,,,,,
+CAL,NYSE,Caleres,famousfootwear.com,United States,14707,Q4112833,,,,false,
+CRC,NYSE,California Resources Corporation,crc.com,United States,1609253,Q60742531,,anthropic|openai,Meta-ExternalAgent,false,false
+CALY,NYSE,Callaway Golf Company,callawaygolf.com,United States,837465,Q1027181,,,,false,true
+CAC,Nasdaq,Camden National Corporation,camdennationalcorporation.com,United States,750686,Q123616697,,,,false,false
+CPT,NYSE,Camden Property Trust,camdenliving.com,United States,906345,Q5025803,,openai,,false,true
+CPB,Nasdaq,Campbell's,campbells.com,United States,16732,Q1030544,S&P 500,anthropic,,false,false
+CNI,NYSE,Canadian National Railway,cn.ca,Canada,16868,Q624798,,,,,
+CP,NYSE,Canadian Pacific Kansas City,cpkcr.com,Canada,16875,Q117706368,,,,false,false
+CSIQ,Nasdaq,Canadian Solar Inc.,canadiansolar.com,Canada,1375877,Q121323756,,,,false,true
+CANG,NYSE,Cango Inc.,cangoonline.com,,1725123,Q142757590,,,,false,false
+CGC,Nasdaq,Canopy Growth Corporation,canopygrowth.com,Canada,1737927,Q18394878,,,,false,false
+CAP,Euronext Paris,Capgemini,capgemini.com,France,,Q1034621,CAC 40,anthropic|openai,,false,false
+COF,NYSE,Capital One,capitalone.com,United States,927628,Q1034654,S&P 500,anthropic,,false,false
+CAH,NYSE,Cardinal Health,cardinalhealth.com,United States,721371,Q902397,S&P 500,,,,
+CDLX,Nasdaq,Cardlytics,cardlytics.com,United States,1666071,Q103793759,,anthropic,,false,false
+CCLD,Nasdaq,CareCloud,carecloud.com,United States,1582982,Q17141146,,,,false,true
+CDNA,Nasdaq,"CareDx, Inc",caredx.com,United States,1217234,Q106238469,,anthropic|openai,,false,false
+PRDO,Nasdaq,Career Education Corporation,careered.com,United States,1046568,Q5038907,,,,,
+CARG,Nasdaq,CarGurus,cargurus.com,United States,1494259,Q17050423,,anthropic|openai|cursor,,,
+CSL,NYSE,Carlisle Companies,carlisle.com,United States,790051,Q5041354,,anthropic|openai|perplexity,,false,false
+KMX,NYSE,CarMax,carmax.com,United States,1170010,Q5037190,S&P 500,anthropic,,,
+CCL,NYSE,Carnival Corporation,carnivalcorp.com,United States,815097,Q1044059,S&P 500,,,false,false
+PRTS,Nasdaq,CarParts.com,carparts.com,United States,1378950,Q94777120,,,,,
+CRS,NYSE,Carpenter Technology Corporation,cartech.com,United States,17843,Q5045738,,,,false,false
+CA,Euronext,Carrefour Group,carrefour.com,France,,Q3117359,CAC 40,anthropic|openai,,false,
+CARR,NYSE,Carrier Corporation,carrier.com,United States,1783180,Q731912,S&P 500,cursor,,false,false
+CRI,NYSE,Carter's,carters.com,United States,1060822,Q5047083,,,,,
+CWST,Nasdaq,Casella Waste Systems,casella.com,United States,911177,Q5048400,,anthropic|openai,,false,false
+CASY,Nasdaq,Casey's General Stores,caseys.com,United States,726958,Q2940968,,anthropic,,,
+CAT,NYSE,Caterpillar Inc.,caterpillar.com,United States,18230,Q459965,Dow Jones|S&P 500,,,,
+CATO,NYSE,Cato Corporation,catofashions.com,,18255,Q16956136,,,,,
+CBL,NYSE,CBL Properties,cblproperties.com,United States,910612,Q5009135,,anthropic,,false,false
+CBOE,CBOE,"Cboe Global Markets, Inc.",cboe.com,,1374310,Q30635731,S&P 500,anthropic,,false,false
+CBRE,NYSE,CBRE Group,cbre.com,United States,1138118,Q1023013,S&P 500,,,,
+CDW,Nasdaq,CDW,cdw.com,United States,1402057,Q1023155,S&P 500,anthropic|openai,,false,false
+CDR-PB,NYSE,Cedar Realty Trust,cedarrealtytrust.com,United States,761648,Q5056859,,,,false,false
+CVM,NYSE,Cel-Sci (United States),cel-sci.com,United States,725363,Q30282585,,,,false,false
+CE,NYSE,Celanese Corporation,celanese.com,United States,1306830,Q547450,,,,false,false
+CLS,NYSE,Celestica,celestica.com,,1030894,Q225440,,anthropic|openai,Bytespider|CCBot|ClaudeBot|GPTBot|Meta-ExternalAgent,false,false
+CLLS,Nasdaq,Cellectis,cellectis.com,France,1627281,Q2943995,,anthropic|openai,,false,false
+COR,NYSE,Cencora,cencora.com,United States,1140859,Q470156,S&P 500,anthropic,,false,true
+CNC,NYSE,Centene Corporation,centene.com,United States,1071739,Q5059102,S&P 500,openai|windsurf,,false,false
+CNP,NYSE,CenterPoint Energy,centerpointenergy.com,United States,1130310,Q1053560,S&P 500,anthropic,,false,false
+CBC,Nasdaq,Central Bancompany,centralbank.net,United States,2065601,Q141129581,,,,false,true
+CNTY,Nasdaq,Century Casinos,cnty.com,United States,911147,Q5063137,,,,false,false
+IPSC,Nasdaq,Century Therapeutics (United States),centurytx.com,United States,1850119,Q107519701,,,,false,false
+CRNT,Nasdaq,Ceragon,ceragon.com,Israel,1119769,Q5063615,,anthropic|openai,,false,false
+CRNC,Nasdaq,Cerence Inc.,cerence.com,United States,1768267,Q111387693,,anthropic|cursor,,false,false
+CEVA,Nasdaq,"Ceva, Inc.",ceva-ip.com,Israel,1173489,Q3648676,,anthropic|openai,,false,false
+CWC,Frankfurt Stock Exchange,CeWe,cewe.pl,Germany,,Q1052186,SDAX,,,false,false
+CF,NYSE,CF Industries,cfindustries.com,United States,1324404,Q905806,S&P 500,,,,false
+GIB,NYSE,CGI Group,cgi.com,Canada,1061574,Q1798370,,anthropic,,false,true
+CSBR,Nasdaq,Champions Oncology,championsoncology.com,United States,771856,Q16829203,,anthropic|openai,,false,false
+CHPT,NYSE,ChargePoint,chargepoint.com,,1777393,Q5176149,,,,false,false
+CRL,NYSE,Charles River Laboratories,criver.com,United States,1100682,Q5082076,,,,,
+SCHW,NYSE,Charles Schwab Corporation,schwab.com,United States,316709,Q1066028,S&P 500,,,,false
+CHTR,Nasdaq,Charter Communications,charter.com,United States,1091667,Q2961234,S&P 500,anthropic,,,
+CHKP,Nasdaq,Check Point,checkpoint.com,Israel,1015922,Q176587,,cursor,,false,true
+CHGG,NYSE,Chegg,chegg.com,United States,1364954,Q5089544,,anthropic|cursor,,false,false
+CHE,NYSE,Chemed Corporation,chemed.com,United States,19584,Q106241500,,,Meta-ExternalAgent,false,false
+LNG,NYSE,Cheniere Energy,cheniere.com,United States,3570,Q27926500,,,,false,false
+CVX,NYSE,Chevron Corporation,chevron.com,United States,93410,Q319642,Dow Jones|S&P 500,anthropic,,,
+CHWY,NYSE,Chewy,chewy.com,United States,1766502,Q28130158,,anthropic|openai|windsurf,Amazonbot,false,false
+CMG,NYSE,Chipotle Mexican Grill,chipotle.com,United States,1058090,Q465751,S&P 500,anthropic|openai,,false,false
+CB,NYSE,Chubb Corp.,chubb.com,Switzerland,896159,Q1089060,S&P 500,anthropic,,false,false
+CHD,NYSE,Church & Dwight,churchdwight.com,United States,313927,Q5116536,S&P 500,,,false,false
+CINT,NYSE,CI&T,ciandt.com,Brazil,1868995,Q5119048,,anthropic|cursor|fireflies,,false,true
+CMPR,Nasdaq,Cimpress,cimpress.com,Republic of Ireland,1262976,Q22121865,,anthropic,,false,false
+CINF,Nasdaq,Cincinnati Financial,cinfin.com,United States,20286,Q5120253,S&P 500,anthropic,,false,true
+CTAS,Nasdaq,Cintas,cintas.com,,723254,Q1092571,S&P 500,,,false,false
+CRUS,Nasdaq,Cirrus Logic,cirrus.com,United States,772406,Q1067998,,anthropic|openai,,false,false
+CSCO,Nasdaq,Cisco,cisco.com,United States,858877,Q173395,Dow Jones|S&P 500,anthropic|cursor,,false,true
+CTRN,Nasdaq,Citi Trends,cititrends.com,United States,1318484,Q5122438,,,,false,false
+C,NYSE,Citigroup,citigroup.com,United States,831001,Q219508,S&P 500,,,false,false
+CFG,NYSE,Citizens Financial Group,citizensbank.com,United States,759944,Q5122694,S&P 500,anthropic|openai|kiro,,,
+CVEO,NYSE,Civeo Corporation,civeo.com,United States,1590584,Q17153461,,anthropic,Amazonbot|Applebot-Extended|Bytespider|CCBot|ClaudeBot|GPTBot|Google-Extended|Meta-ExternalAgent|anthropic-ai|cohere-ai,false,false
+CLH,NYSE,Clean Harbors,cleanharbors.com,United States,822818,Q5130494,,cursor,,false,false
+CLSK,Nasdaq,CleanSpark,cleanspark.com,United States,827876,Q124060486,,anthropic|openai,,false,true
+CLFD,Nasdaq,"Clearfield, Inc.",clearfieldconnection.com,United States,796505,Q22022108,,,,false,false
+CLW,NYSE,Clearwater Paper,clearwaterpaper.com,United States,1441236,Q5130952,,,,false,false
+CLF,NYSE,Cleveland-Cliffs,clevelandcliffs.com,United States,764065,Q5133094,,anthropic,,false,false
+CLX,NYSE,Clorox,thecloroxcompany.com,United States,21076,Q910368,S&P 500,,,false,false
+NET,NYSE,Cloudflare,cloudflare.com,United States,1477333,Q4778915,,openai,,false,true
