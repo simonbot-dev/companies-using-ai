@@ -4,7 +4,7 @@
  "companies": 2447,
  "withAi": 1289,
  "pages": 1761,
- "db_bytes": 17940480,
+ "db_bytes": 17997824,
  "last_runs": [
   {
    "job": "collect",

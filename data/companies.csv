@@ -256,7 +256,7 @@ BLKB,Nasdaq,Blackbaud,blackbaud.com,United States,1280058,Q4922539,,anthropic|op
 BB,NYSE,BlackBerry,blackberry.com,Canada,1070235,Q502121,S&P/TSX 60,anthropic|cursor,,false,false
 BL,Nasdaq,BlackLine,blackline.com,United States,1666134,Q28222794,,anthropic|cursor,,false,true
 BLK,NYSE,BlackRock,blackrock.com,United States,2012383,Q219635,S&P 500,anthropic|openai,,false,false
-BX,NYSE,Blackstone Inc.,blackstone.com,United States,1393818,Q880942,,anthropic|openai|cursor|factory,,,
+BX,NYSE,Blackstone Inc.,blackstone.com,United States,1393818,Q880942,,anthropic|openai|cursor,,,
 XYZ,NYSE,"Block, Inc.",block.xyz,United States,1512673,Q110778747,,anthropic|openai,,false,false
 BLMN,Nasdaq,Bloomin' Brands,bloominbrands.com,United States,1546417,Q4928282,,,,false,false
 OWL,NYSE,Blue Owl Capital,blueowlcapitalcorporation.com,United States,1823945,Q114795591,,,,false,false
@@ -1409,7 +1409,7 @@ ROL,NYSE,Rollins Inc.,rollins.com,United States,84839,Q7361273,S&P 500,anthropic
 RR,London Stock Exchange,Rolls-Royce Holdings,rolls-royce.com,United Kingdom,,Q243278,FTSE 100,,,,
 ROP,Nasdaq,Roper Technologies,roperind.com,United States,882835,Q16932392,S&P 500,,,,
 ROST,Nasdaq,Ross Dress for Less,rossstores.com,United States,745732,Q3442791,S&P 500,,,false,false
-RY,NYSE,Royal Bank of Canada,rbc.com,Canada,1000275,Q735261,,anthropic|factory,,false,false
+RY,NYSE,Royal Bank of Canada,rbc.com,Canada,1000275,Q735261,,anthropic,,false,false
 RCL,NYSE,Royal Caribbean Group,royalcaribbeangroup.com,United States,884887,Q427881,S&P 500,,,false,
 RGLD,Nasdaq,Royal Gold,royalgold.com,United States,85535,Q7374224,,openai,,false,false
 TOMZ,Nasdaq,RPS Group,rpsgroup.com,United Kingdom,314227,Q7277589,,,,false,false
@@ -1850,7 +1850,7 @@ YUM,NYSE,Yum! Brands,yum.com,United States,1041061,Q668737,S&P 500,anthropic|ope
 LRMR,Nasdaq,Zafgen (United States),zafgen.com,United States,1374690,Q30269406,,,,false,false
 ZLAB,Nasdaq,Zai Lab Limited,zailaboratory.com,People's Republic of China,1704292,Q106221884,,,,false,false
 ZAL,Frankfurt Stock Exchange,Zalando,zalando.com,Germany,,Q136570,DAX,openai,,false,true
-ZBRA,Nasdaq,Zebra Technologies,zebra.com,United States,877212,Q2443609,S&P 500,anthropic|cursor|lovable|runway,,false,true
+ZBRA,Nasdaq,Zebra Technologies,zebra.com,United States,877212,Q2443609,S&P 500,anthropic|cursor|lovable,,false,true
 ZDGE,NYSE,"Zedge, Inc",zedge.net,United States,1667313,Q17091060,,,GPTBot,false,false
 ZETA,NYSE,Zeta Global,zetaglobal.com,United States,1851003,Q8069710,,anthropic|openai|lovable,,false,true
 ZH,NYSE,Zhihu,zhihu.com,People's Republic of China,1835724,Q15898172,,,,,false
