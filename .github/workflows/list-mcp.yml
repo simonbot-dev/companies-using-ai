@@ -1,0 +1,17 @@
+# Lists the MCP server in the official registry. GitHub's own identity is the login, so there is no key. Run by hand after a change to server.json.
+name: List MCP server
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: git init -q . && git fetch -q --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$GITHUB_SHA" && git checkout -q FETCH_HEAD
+      - name: Only when public
+        run: node -e 'process.exit(require("./config.json").public ? 0 : 1)'
+      - run: curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - run: ./mcp-publisher login github-oidc && ./mcp-publisher publish

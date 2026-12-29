@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.simonbot-dev/companies-using-ai",
+  "title": "AI Footprint",
+  "description": "Which listed companies use OpenAI, Anthropic or other AI: daily evidence from DNS and robots.txt",
+  "repository": { "url": "https://github.com/simonbot-dev/companies-using-ai", "source": "github" },
+  "websiteUrl": "https://simonbot-dev.github.io/companies-using-ai/",
+  "version": "1.0.0",
+  "remotes": [{ "type": "streamable-http", "url": "https://br-empty-voice-bg76xqie-mcp.compute.c-9.eu-central-1.aws.neon.tech/" }]
+}
