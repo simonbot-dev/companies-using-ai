@@ -74,11 +74,11 @@ export async function collect({ day, budgetMs = 13 * 60e3, parallel = 60, one = 
       stats.done += out.length; for (const p of ['dns', 'robots', 'llms']) stats[p] += good(out, p);
     };
     const flush = () => { const out = buf; buf = []; saving = saving.then(save(out)).catch((e) => { failed ||= e; }); };
-    const worker = async () => { while (todo.length && !failed && Date.now() - t0 < budgetMs) { buf.push(await one(todo.shift())); if (buf.length >= 200) flush(); } };
+    const worker = async () => { while (todo.length && !failed && Date.now() - t0 < budgetMs) { const r = await one(todo.shift()); buf.push(r); if (buf.length >= 200) flush(); } };
     await Promise.all(Array.from({ length: parallel }, worker));
     if (buf.length) flush();
     await saving; if (failed) throw failed;
-    if (todo.length) { ok = false; note = `${todo.length} left for the next run`; }
+    if (stats.done < stats.todo) { ok = false; note = `${stats.todo - stats.done} left for the next run`; }
     else {
       const [{ f }] = await sql('select finalize($1::date) as f', [day]); Object.assign(stats, f);
       if (stats.done) await sql(`insert into unmapped select key, value::int, $1::date, $1::date from jsonb_each_text($2::jsonb) where value::int >= 3

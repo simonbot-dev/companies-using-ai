@@ -94,3 +94,17 @@ test('company list refresh: bad source keeps the old list, a moved website needs
   assert.equal((await universe(async () => [sec(1200), moved, []])).stats.moved, 1);
   assert.equal((await sql(`select domain from company where cik=6`))[0].domain, 'new-home.com');
 });
+test('a corrected website is followed at once and its signals start fresh, also on the same day', { skip }, async () => {
+  const today = new Date().toISOString().slice(0, 10), id = (await sql('select id from company where cik=9'))[0].id, look = async ({ id: i }) => ({ id: i, unmapped: [], parts: { dns: ok(['txt', i === id ? 'cursor' : 'zoom']), robots: ok(), llms: ok() } });
+  await sql(`update checked set first_ok=null, last_ok=null, last_try=null`);
+  assert.equal((await collect({ day: today, one: look })).ok, true);
+  const rows = wd(1200), s = sec(1200); s.data[8][2] = 'NFLX'; assert.equal((await universe(async () => [s, rows, []])).stats.moved, 1);
+  assert.equal((await sql('select domain from company where id=$1', [id]))[0].domain, 'netflix.com');
+  assert.equal((await sql('select count(*)::int n from signal where company_id=$1 and ended_on is null', [id]))[0].n, 0);
+  const r = await collect({ day: today, one: look }); assert.equal(r.stats.done, 1);
+  assert.deepEqual(await sql('select key, baseline from signal where company_id=$1 and ended_on is null', [id]), [{ key: 'cursor', baseline: true }]);
+});
+test('no result gets lost when many checks overlap', { skip }, async () => {
+  const slow = async ({ id }) => { await new Promise((r) => setTimeout(r, (id * 7) % 23)); return { id, unmapped: [], parts: { dns: ok(['txt', 'zoom']), robots: ok(), llms: ok() } }; };
+  const r = await collect({ day: '2099-01-01', one: slow }); assert.equal(r.ok, true, r.note); assert.equal(r.stats.done, r.stats.todo); assert.ok(r.stats.todo > 1000);
+});

@@ -114,7 +114,7 @@ begin
            c.first or not exists (select 1 from signal o where o.kind = t.kind and o.key = t.key and o.first_seen < p_day)
     from t_sig t join t_chk c on c.company_id = t.company_id and c.part = part_of(t.kind)
     where not exists (select 1 from signal s where s.company_id = t.company_id and s.kind = t.kind and s.key = t.key and s.ended_on is null)
-    on conflict do nothing
+    on conflict (company_id, kind, key, first_seen) do update set last_seen=excluded.last_seen, ended_on=null, superseded=false, misses=0, miss_since=null
     returning company_id, kind, key, baseline)
   insert into event (day, company_id, kind, key, change)
   select p_day, company_id, kind, key, 'added' from ins where not baseline
@@ -162,10 +162,10 @@ end $$;
 create or replace function upsert_companies(p jsonb) returns jsonb language plpgsql as $$
 declare added int; moved int; gone int;
 begin
-  create temp table if not exists t_c (slug text, name text, ticker text, exchange text, cik int, qid text, domain text, country text, industry text, indexes text[], id int) on commit drop;
+  create temp table if not exists t_c (slug text, name text, ticker text, exchange text, cik int, qid text, domain text, country text, industry text, indexes text[], trusted boolean, id int) on commit drop;
   truncate t_c;
   insert into t_c select x->>'slug', x->>'name', x->>'ticker', x->>'exchange', (x->>'cik')::int, x->>'qid', x->>'domain', x->>'country', x->>'industry',
-    array(select jsonb_array_elements_text(x->'indexes')) from jsonb_array_elements(p) x;
+    array(select jsonb_array_elements_text(x->'indexes')), coalesce((x->>'trusted')::boolean, false) from jsonb_array_elements(p) x;
   update t_c t set id = c.id from company c where c.cik = t.cik;
   update t_c t set id = c.id from company c where t.id is null and c.qid = t.qid;
 
@@ -180,7 +180,7 @@ begin
   update company c set cik=t.cik from t_c t where t.id=c.id and c.cik is null and t.cik is not null and not exists (select 1 from company o where o.cik=t.cik);
 
   with m as (update company c set domain=t.domain, pending_domain=null, updated_on=current_date from t_c t
-             where t.id=c.id and c.domain <> t.domain and c.pending_domain = t.domain and c.pending_since < current_date returning c.id),
+             where t.id=c.id and c.domain <> t.domain and (t.trusted or (c.pending_domain = t.domain and c.pending_since < current_date)) returning c.id),
        s as (update signal s set ended_on=current_date, superseded=true from m where s.company_id=m.id and s.ended_on is null),
        k as (update checked k set first_ok=null, last_ok=null, last_try=null from m where k.company_id=m.id)
   select count(*) into moved from m;

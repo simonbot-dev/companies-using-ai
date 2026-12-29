@@ -29,6 +29,8 @@ const HOME = { Germany: /Frankfurt|Deutsche B|Xetra/, 'United Kingdom': /London/
   Austria: /Wien|Vienna/, Sweden: /Stockholm/, Finland: /Helsinki/, Denmark: /Copenhagen/, Japan: /Tokyo/, Australia: /Australian/, Canada: /Toronto/, India: /India|Bombay|BSE/, "People's Republic of China": /Hong Kong/, 'Hong Kong': /Hong Kong/ };
 const EX = { 'New York Stock Exchange': 'NYSE', NASDAQ: 'Nasdaq', 'Nasdaq Stock Market': 'Nasdaq', 'Nasdaq Stockholm AB': 'Nasdaq Stockholm', 'Nasdaq Helsinki Ltd': 'Nasdaq Helsinki', 'Swiss Stock Exchange': 'SIX Swiss Exchange',
   'Wiener Boerse AG': 'Vienna Stock Exchange', 'Italian Stock Exchange': 'Borsa Italiana', 'Deutsche Börse': 'Frankfurt Stock Exchange', 'Amsterdam Stock Exchange': 'Euronext Amsterdam', 'New Zealand Exchange Ltd': 'New Zealand Exchange' };
+// Wikidata names an old or regional address for these; corrected by hand.
+const SITE = { NFLX: 'netflix.com', PINS: 'pinterest.com', VET: 'vermilionenergy.com', XPEV: 'xpeng.com', FOXF: 'ridefox.com', IPGP: 'ipgphotonics.com', TAK: 'takeda.com', IONQ: 'ionq.com', GL: 'globelifeinsurance.com', DINO: 'hfsinclair.com', WEC: 'wecenergygroup.com', DOC: 'healthpeak.com' };
 const first = (name) => slugify(name.replace(/^the /i, '')).split('-')[0];
 const agree = (a, b) => { const [x, y] = [a, b].map((s) => slugify(s.replace(/^the /i, '')).replace(/-/g, '')); let i = 0; while (i < x.length && x[i] === y[i]) i++; return i >= 5 || first(a) === first(b); };
 const best = (list, cost) => list.reduce((a, b) => (cost(b) < cost(a) ? b : a));
@@ -60,8 +62,8 @@ export function assemble(sec, ...sources) {
     const home = HOME[o.country], abroad = o.indexes.size ? o.listings.filter((l) => l.exchange && !/^(NYSE|Nasdaq)$/.test(l.exchange)) : [];
     const list = o.us || (abroad.length && best(abroad, (l) => (home?.test(l.exchange) ? 0 : /OTC/.test(l.exchange) ? 2 : 1))); if (!list) continue;
     const key = o.us ? `c${o.us.cik}` : o.qid; if (taken.has(key)) continue; taken.add(key);
-    const f = first(o.name), domain = best([...o.domains], (d) => (d.replace(/-/g, '').startsWith(f) ? 0 : 1000) + (d.endsWith('.com') ? 0 : 100) + d.length);
-    out.push({ slug: slugify(`${o.name} ${list.ticker}`), name: o.name, ticker: list.ticker, exchange: list.exchange, cik: list.cik ?? null, qid: o.qid, domain, country: o.country,
+    const f = first(o.name), fixed = o.us && SITE[o.us.ticker], domain = fixed || best([...o.domains], (d) => (d.replace(/-/g, '').startsWith(f) ? 0 : 1000) + (d.endsWith('.com') ? 0 : 100) + d.length);
+    out.push({ slug: slugify(`${o.name} ${list.ticker}`), name: o.name, ticker: list.ticker, exchange: list.exchange, cik: list.cik ?? null, qid: o.qid, domain, trusted: !!fixed, country: o.country,
       industry: o.industries.size ? best([...o.industries], (i) => -popular[i]) : null, indexes: [...o.indexes].sort() });
   }
   return out;
