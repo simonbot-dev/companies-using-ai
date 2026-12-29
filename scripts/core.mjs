@@ -12,4 +12,5 @@ const call = async (path, init = {}) => {
   }
 };
 if (process.argv[2] === 'ship') console.log(await (await call('/', { method: 'PUT', body: readFileSync('dist/app.mjs') })).text());
-else { const s = await (await call('/export')).text(); JSON.parse(s); mkdirSync('dist', { recursive: true }); writeFileSync('dist/export.json', s); console.log(`${s.length} bytes`); }
+else try { const s = await (await call('/export')).text(); JSON.parse(s); mkdirSync('dist', { recursive: true }); writeFileSync('dist/export.json', s); console.log(`${s.length} bytes`); }
+catch (e) { console.log(`::warning::No data today, the site stays as it is. ${e.message}`); } // the health step turns red if this lasts

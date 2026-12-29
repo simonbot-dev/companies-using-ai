@@ -31,3 +31,7 @@ jobs:
           for i in 1 2 3; do git push -q origin HEAD:main && exit 0; git pull -q --rebase --depth 50 origin main; done; exit 1
       - name: Publish
         run: node scripts/publish.mjs
+      - name: Health (red only after three days without fresh data)
+        if: always()
+        run: |
+          node -e 'const d = require("./data/meta.json").day, n = Math.floor((Date.now() - Date.parse(d)) / 864e5); console.log(`data from ${d}, ${n} days old`); process.exit(n > 3 ? 1 : 0)'

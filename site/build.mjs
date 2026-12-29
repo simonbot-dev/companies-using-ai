@@ -6,6 +6,7 @@ import { BOTS, RECORD, vendor } from './vendors.mjs';
 
 const cfg = JSON.parse(readFileSync('config.json', 'utf8')), B = cfg.base, URL0 = cfg.origin + B;
 const [src = 'dist/export.json', out = '_site'] = process.argv.slice(2);
+if (!existsSync(src)) { console.log('no export, nothing to build'); process.exit(); }
 const x = JSON.parse(readFileSync(src, 'utf8')), m = model(x);
 const last = existsSync('data/meta.json') ? JSON.parse(readFileSync('data/meta.json', 'utf8')) : null;
 const why = implausible(m, last);
