@@ -3,7 +3,7 @@ name: Code
 on:
   push:
     branches: [main]
-    paths: ['core/**', 'db/**', 'site/**', 'mcp/**', 'test/**', 'scripts/**', 'package*.json', '.github/workflows/code.yml']
+    paths: ['core/**', 'db/**', 'site/**', 'mcp/**', 'test/**', 'scripts/**', 'config.json', 'package*.json', '.github/workflows/code.yml']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -28,5 +28,3 @@ jobs:
       - name: Ship the collector
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: npm run bundle:core && node scripts/core.mjs ship
-        env:
-          CORE_URL: ${{ vars.CORE_URL }}

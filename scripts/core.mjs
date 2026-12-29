@@ -1,6 +1,7 @@
 // Talks to the private Neon function from GitHub Actions: `ship` sends the bundle, `export` saves today's data.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-const { ACTIONS_ID_TOKEN_REQUEST_URL: u, ACTIONS_ID_TOKEN_REQUEST_TOKEN: t, CORE_URL } = process.env;
+const { ACTIONS_ID_TOKEN_REQUEST_URL: u, ACTIONS_ID_TOKEN_REQUEST_TOKEN: t } = process.env;
+const CORE_URL = JSON.parse(readFileSync('config.json', 'utf8')).core; // answers only our schedule and this workflow
 const { value } = await (await fetch(`${u}&audience=companies-using-ai`, { headers: { authorization: `Bearer ${t}` } })).json();
 const call = async (path, init = {}) => {
   for (let i = 0; ; i++) {
