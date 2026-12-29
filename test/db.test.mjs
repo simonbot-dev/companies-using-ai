@@ -107,4 +107,5 @@ test('a corrected website is followed at once and its signals start fresh, also 
 test('no result gets lost when many checks overlap', { skip }, async () => {
   const slow = async ({ id }) => { await new Promise((r) => setTimeout(r, (id * 7) % 23)); return { id, unmapped: [], parts: { dns: ok(['txt', 'zoom']), robots: ok(), llms: ok() } }; };
   const r = await collect({ day: '2099-01-01', one: slow }); assert.equal(r.ok, true, r.note); assert.equal(r.stats.done, r.stats.todo); assert.ok(r.stats.todo > 1000);
+  assert.equal((await sql(`select count(*)::int n from checked where part='dns' and last_ok='2099-01-01'`))[0].n, r.stats.todo);
 });
