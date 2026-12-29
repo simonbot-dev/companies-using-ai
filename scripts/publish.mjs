@@ -10,6 +10,10 @@ else copyFileSync('dist/export.json', '_site/export.json');
 sh('git init -q -b gh-pages . && git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Site"', '_site');
 sh(`git push -qf "${remote}" gh-pages:${branch}`, '_site');
 console.log(`built site is on ${branch}`);
+if (cfg.public) { // a push by the workflow's own token does not start a Pages build, so ask for one
+  const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/pages/builds`, { method: 'POST', headers: { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: 'application/vnd.github+json' } }).catch((e) => ({ status: e.name }));
+  console.log(r.ok ? 'Pages build requested' : `::warning::Pages build not started: ${r.status}`);
+}
 if (cfg.public && cfg.indexnow) {
   const all = [...readFileSync('_site/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), day = JSON.parse(readFileSync('data/meta.json', 'utf8')).day;
   const touched = new Set(readFileSync('data/changes.csv', 'utf8').split('\n').filter((l) => l.startsWith(day)).map((l) => l.split(',')[1].toLowerCase()));

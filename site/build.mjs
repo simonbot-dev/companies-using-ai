@@ -156,6 +156,7 @@ write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www
 if (existsSync('site/og.png')) write('og.png', readFileSync('site/og.png'));
 if (cfg.indexnow) write(`${cfg.indexnow}.txt`, cfg.indexnow); // public by design: proves to IndexNow that the ping comes from this site
 write('.nojekyll', '');
+write('day.txt', m.day); // the health step compares this with the live site
 
 mkdirSync('data', { recursive: true });
 for (const f of ['companies.csv', 'evidence.csv', 'changes.csv']) writeFileSync(`data/${f}`, files[f]);

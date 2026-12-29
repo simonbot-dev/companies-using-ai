@@ -13,6 +13,7 @@ on:
 permissions:
   contents: write
   id-token: write
+  pages: write # to ask for a Pages build
 concurrency: daily
 jobs:
   publish:
@@ -37,7 +38,7 @@ jobs:
         run: node scripts/publish.mjs
         env:
           ALL: ${{ inputs.all }}
-      - name: Health (red only after three days without fresh data)
+          GH_TOKEN: ${{ github.token }}
+      - name: Health (red only after three days without fresh data, in git or on the live site)
         if: always()
-        run: |
-          node -e 'const d = require("./data/meta.json").day, n = Math.floor((Date.now() - Date.parse(d)) / 864e5); console.log(`data from ${d}, ${n} days old`); process.exit(n > 3 ? 1 : 0)'
+        run: node scripts/health.mjs
