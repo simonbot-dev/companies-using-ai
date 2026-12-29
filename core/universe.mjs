@@ -30,6 +30,7 @@ const HOME = { Germany: /Frankfurt|Deutsche B|Xetra/, 'United Kingdom': /London/
 const EX = { 'New York Stock Exchange': 'NYSE', NASDAQ: 'Nasdaq', 'Nasdaq Stock Market': 'Nasdaq', 'Nasdaq Stockholm AB': 'Nasdaq Stockholm', 'Nasdaq Helsinki Ltd': 'Nasdaq Helsinki', 'Swiss Stock Exchange': 'SIX Swiss Exchange',
   'Wiener Boerse AG': 'Vienna Stock Exchange', 'Italian Stock Exchange': 'Borsa Italiana', 'Deutsche Börse': 'Frankfurt Stock Exchange', 'Amsterdam Stock Exchange': 'Euronext Amsterdam', 'New Zealand Exchange Ltd': 'New Zealand Exchange' };
 const first = (name) => slugify(name.replace(/^the /i, '')).split('-')[0];
+const agree = (a, b) => { const [x, y] = [a, b].map((s) => slugify(s.replace(/^the /i, '')).replace(/-/g, '')); let i = 0; while (i < x.length && x[i] === y[i]) i++; return i >= 5 || first(a) === first(b); };
 const best = (list, cost) => list.reduce((a, b) => (cost(b) < cost(a) ? b : a));
 
 /** Pure: source rows -> companies */
@@ -51,7 +52,7 @@ export function assemble(sec, ...sources) {
     if (r.ticker) o.listings.push({ ticker: r.ticker, exchange: ex });
     if (r.cik) o.us ||= byCik.get(Number(r.cik)) || null;
     // Tickers get reused, so a ticker alone only counts when the names agree too.
-    const t = !r.cik && /^(NYSE|Nasdaq)$/.test(ex) && byTicker.get(r.ticker); if (t && (/^(S&P 500|NASDAQ-100|Dow Jones)/.test(r.il) || first(t.sec) === first(r.cLabel))) o.us ||= t;
+    const t = !byCik.has(Number(r.cik)) && /^(NYSE|Nasdaq)$/.test(ex) && byTicker.get(r.ticker); if (t && agree(t.sec, r.cLabel)) o.us ||= t;
   }
   for (const o of items.values()) for (const i of o.industries) popular[i] = (popular[i] || 0) + 1;
   const out = [], taken = new Set();

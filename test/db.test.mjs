@@ -77,11 +77,11 @@ test('company list: joins, keeps the main share class, drops OTC and items witho
   assert.equal(l.length, 4); const by = Object.fromEntries(l.map((c) => [c.name, c])); assert.deepEqual(by['Company 0'].indexes, ['S&P 500']); assert.equal(by['Company 0'].ticker, 'T0'); assert.equal(by.Siemens.slug, 'siemens-sie');
 });
 test('company list: home listing, own domain, reused tickers', () => {
-  const s = { fields: ['cik', 'name', 'ticker', 'exchange'], data: [[7, 'MERCK & CO., INC.', 'MRK', 'NYSE'], [8, 'Newco Holdings', 'OLD', 'NYSE']] }, i = 'x/Q1', g = { c: i, cLabel: 'Infineon Technologies', il: 'DAX', countryLabel: 'Germany' };
+  const s = { fields: ['cik', 'name', 'ticker', 'exchange'], data: [[7, 'MERCK & CO., INC.', 'MRK', 'NYSE'], [8, 'Newco Holdings', 'OLD', 'NYSE'], [9, 'EXXON MOBIL CORP', 'XOM', 'NYSE']] }, i = 'x/Q1', g = { c: i, cLabel: 'Infineon Technologies', il: 'DAX', countryLabel: 'Germany' };
   const l = assemble(s, [{ c: 'x/Q2', cLabel: 'Merck & Co.', cik: '7', site: 'https://www.msd.no' }, { c: 'x/Q2', cLabel: 'Merck & Co.', cik: '7', site: 'https://www.merck.com' }],
     [{ ...g, ticker: '1IFX', exLabel: 'Italian Stock Exchange', site: 'https://www.infineon.cn' }, { ...g, ticker: 'IFX', exLabel: 'Frankfurt Stock Exchange', site: 'https://www.infineon.com' }],
-    [{ c: 'x/Q3', cLabel: 'Defunct Corp', ticker: 'OLD', exLabel: 'New York Stock Exchange', site: 'https://defunct.com' }]);
-  assert.deepEqual(l.map((c) => [c.name, c.ticker, c.exchange, c.domain]), [['Infineon Technologies', 'IFX', 'Frankfurt Stock Exchange', 'infineon.com'], ['Merck & Co.', 'MRK', 'NYSE', 'merck.com']]);
+    [{ c: 'x/Q3', cLabel: 'Defunct Corp', ticker: 'OLD', exLabel: 'New York Stock Exchange', site: 'https://defunct.com' }, { c: 'x/Q4', cLabel: 'ExxonMobil', cik: '12345', ticker: 'XOM', exLabel: 'New York Stock Exchange', site: 'https://exxonmobil.com' }]);
+  assert.deepEqual(l.map((c) => [c.name, c.ticker, c.exchange, c.domain]), [['Infineon Technologies', 'IFX', 'Frankfurt Stock Exchange', 'infineon.com'], ['Merck & Co.', 'MRK', 'NYSE', 'merck.com'], ['ExxonMobil', 'XOM', 'NYSE', 'exxonmobil.com']]);
 });
 test('company list refresh: bad source keeps the old list, a moved website needs two refreshes', { skip }, async () => {
   assert.equal((await universe(async () => [sec(10), wd(10), []])).ok, false);
