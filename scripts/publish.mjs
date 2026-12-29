@@ -27,6 +27,6 @@ if (cfg.public && cfg.indexnow) {
   if (!live) { console.log('site not reachable yet, search engines are told next time'); process.exit(); }
   for (let i = 0; i < urls.length; i += 5000) {
     const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ host: new URL(cfg.origin).host, key: cfg.indexnow, keyLocation: `${cfg.origin}${cfg.base}/${cfg.indexnow}.txt`, urlList: urls.slice(i, i + 5000) }) }).catch((e) => ({ status: e.name }));
-    console.log('IndexNow', r.status, urls.length);
+    console.log('IndexNow', r.status, urls.length, r.ok || !r.text ? '' : (await r.text()).slice(0, 300));
   }
 }
