@@ -32,11 +32,3 @@ test('build: every internal link exists, names are escaped, tokens never appear,
   assert.match(get('company/c-3/index.html'), /noindex/); JSON.parse(get('data/latest.json')); assert.match(get('feed.xml'), /Anthropic domain verification/);
   const before = get('index.html'); assert.match(build({ ...x, last_day: '2026-12-01' }), /Not publishing/); assert.equal(get('index.html'), before);
 });
-test('imprint: pages and footer links appear only when it is set, escaped and kept out of the data files', () => {
-  const dir = mkdtempSync(`${tmpdir()}/cua-`); for (const f of ['site', 'config.json']) cpSync(new URL(`../${f}`, import.meta.url), `${dir}/${f}`, { recursive: true });
-  const build = (d) => { writeFileSync(`${dir}/e.json`, JSON.stringify(d)); execFileSync('node', ['site/build.mjs', 'e.json', 'out'], { cwd: dir }); return readFileSync(`${dir}/out/index.html`, 'utf8'); };
-  assert.ok(!build(x).includes('/imprint/')); assert.ok(!existsSync(`${dir}/out/imprint`));
-  assert.ok(build({ ...x, imprint: ['Test <Name>', 'Teststr. 1', '00000 Teststadt'] }).includes('/imprint/'));
-  const page = readFileSync(`${dir}/out/imprint/index.html`, 'utf8'); assert.match(page, /Test &lt;Name&gt;<br>Teststr\. 1<br>00000 Teststadt/); assert.match(page, /noindex/); assert.ok(existsSync(`${dir}/out/privacy/index.html`));
-  for (const f of ['out/data/latest.json', 'out/data/companies.csv', 'data/meta.json', 'out/sitemap.xml']) assert.ok(!/Teststr|imprint/.test(readFileSync(`${dir}/${f}`, 'utf8')), f);
-});

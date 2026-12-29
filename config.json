@@ -3,7 +3,7 @@
   "origin": "https://simonbot-dev.github.io",
   "base": "/companies-using-ai",
   "repo": "https://github.com/simonbot-dev/companies-using-ai",
-  "public": false,
+  "public": true,
   "indexnow": "03806676e1cd7415adec3a65628996c9",
-  "mcp": null
+  "mcp": "https://br-empty-voice-bg76xqie-mcp.compute.c-9.eu-central-1.aws.neon.tech/"
 }

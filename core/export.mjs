@@ -11,7 +11,6 @@ export async function snapshot() {
     'events', (select json_agg(json_build_array(day,company_id,kind,key,change) order by day desc, id desc) from event),
     'unmapped', (select json_agg(json_build_array(key,companies) order by companies desc) from (select * from unmapped order by companies desc limit 200) u),
     'runs', (select json_agg(json_build_object('job',job,'at',started_at,'ok',ok,'stats',stats,'note',note)) from (select * from run order by id desc limit 14) r),
-    'imprint', (select value from setting where key='imprint'),
     'db_bytes', pg_database_size(current_database())) as x`);
   return r.x;
 }

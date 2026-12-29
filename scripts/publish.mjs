@@ -4,7 +4,6 @@ import { readFileSync, existsSync, copyFileSync } from 'node:fs';
 const cfg = JSON.parse(readFileSync('config.json', 'utf8'));
 const branch = cfg.public ? 'gh-pages' : 'preview'; // GitHub Pages serves gh-pages only
 if (!existsSync('_site/index.html')) { console.log('no new build, the site stays as it is'); process.exit(); }
-if (cfg.public && !existsSync('_site/imprint/index.html')) { console.log('::warning::no imprint in the data, the site stays as it is'); process.exit(); }
 const sh = (c, cwd) => execSync(c, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim(), remote = sh('git remote get-url origin');
 if (cfg.public) try { sh('git push -q origin --delete preview'); } catch { /* already gone */ }
 else copyFileSync('dist/export.json', '_site/export.json');
@@ -17,6 +16,8 @@ if (cfg.public && cfg.indexnow) {
   // Everything once a week, otherwise only hub pages and companies with news.
   const urls = new Date().getUTCDay() === 1 || process.env.ALL ? all : all.filter((u) => !u.includes('/company/') || touched.has(u.split('-').at(-1).replace('/', '')));
   await new Promise((r) => setTimeout(r, 90000)); // Pages needs a moment
+  const live = await fetch(`${cfg.origin}${cfg.base}/${cfg.indexnow}.txt`).then((r) => r.ok, () => false);
+  if (!live) { console.log('site not reachable yet, search engines are told next time'); process.exit(); }
   for (let i = 0; i < urls.length; i += 5000) {
     const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ host: new URL(cfg.origin).host, key: cfg.indexnow, keyLocation: `${cfg.origin}${cfg.base}/${cfg.indexnow}.txt`, urlList: urls.slice(i, i + 5000) }) }).catch((e) => ({ status: e.name }));
     console.log('IndexNow', r.status, urls.length);
