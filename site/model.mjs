@@ -1,5 +1,5 @@
 // Turns the raw export into what the pages need. Pure, so tests can feed it.
-import { vendor } from './vendors.mjs';
+import { vendor, canon } from './vendors.mjs';
 const NAMES = { 'FTSE 100 Index': 'FTSE 100', 'FTSE 250 Index': 'FTSE 250', 'AEX index': 'AEX', 'Swiss Market Index': 'SMI', 'Dow Jones Industrial Average': 'Dow Jones', 'NASDAQ-100': 'Nasdaq-100', 'Austrian Traded Index': 'ATX' };
 export const SOFT = 3; // an unknown record name is shown as a vendor once this many companies carry it
 export function model(x) {
@@ -7,7 +7,9 @@ export function model(x) {
     ({ id, slug, name, ticker, exchange, cik, qid, domain, country, industry, indexes: indexes.map((i) => NAMES[i] || i), listed, parts: {}, ai: [], software: new Map(), bots: [], allBots: false, llms: null, events: [] }));
   const by = new Map(companies.map((c) => [c.id, c]));
   for (const [id, part, first, last, status] of x.checked || []) if (by.has(id)) by.get(id).parts[part] = { first, last, status };
-  const active = (x.signals || []).filter((s) => !s[5]), count = new Map();
+  const merged = new Map(); // one entry per company, kind and product; the earliest sighting wins
+  for (const [id, kind, raw, first, baseline, ended] of x.signals || []) if (!ended) { const key = kind === 'robots' ? raw : canon(raw), k = `${id}|${kind}|${key}`, o = merged.get(k); if (!o || first < o[3]) merged.set(k, [id, kind, key, first, baseline]); }
+  const active = [...merged.values()], count = new Map();
   for (const [, kind, key] of active) if (kind === 'txt') count.set(key, (count.get(key) || 0) + 1);
   const shown = (key) => vendor(key).known || count.get(key) >= SOFT;
   for (const [id, kind, key, first, baseline] of active) {
@@ -21,7 +23,7 @@ export function model(x) {
     c.checked = !!c.parts.dns?.last; c.notable = c.ai.length > 0 || c.bots.length > 0 || !!c.llms;
   }
   const live = companies.filter((c) => c.listed && c.checked);
-  const events = (x.events || []).map(([day, id, kind, key, change]) => ({ day, c: by.get(id), kind, key, change }))
+  const events = (x.events || []).map(([day, id, kind, key, change]) => ({ day, c: by.get(id), kind, key: kind === 'robots' ? key : canon(key), change }))
     .filter((e) => e.c && (e.kind === 'robots' || e.kind === 'llms' || (e.kind === 'txt' && shown(e.key))));
   for (const e of events) e.c.events.push(e);
   const vendors = new Map();

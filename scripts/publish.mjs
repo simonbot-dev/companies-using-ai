@@ -1,13 +1,15 @@
-// Puts _site on the gh-pages branch (one commit, no history) and tells search engines what changed. Does nothing until config.json says public.
+// Puts _site on the gh-pages branch (one commit, no history) and tells search engines what changed. While config.json says it is not public, it only goes to the preview branch.
 import { execSync } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, copyFileSync } from 'node:fs';
 const cfg = JSON.parse(readFileSync('config.json', 'utf8'));
-if (!cfg.public) { console.log('config.json: public is false, nothing published'); process.exit(); }
+const branch = cfg.public ? 'gh-pages' : 'preview'; // GitHub Pages serves gh-pages only
 if (!existsSync('_site/index.html')) { console.log('no new build, the site stays as it is'); process.exit(); }
 const sh = (c, cwd) => execSync(c, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim(), remote = sh('git remote get-url origin');
+if (!cfg.public) copyFileSync('dist/export.json', '_site/export.json');
 sh('git init -q -b gh-pages . && git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Site"', '_site');
-sh(`git push -qf "${remote}" gh-pages`, '_site');
-if (cfg.indexnow) {
+sh(`git push -qf "${remote}" gh-pages:${branch}`, '_site');
+console.log(`built site is on ${branch}`);
+if (cfg.public && cfg.indexnow) {
   const all = [...readFileSync('_site/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), day = JSON.parse(readFileSync('data/meta.json', 'utf8')).day;
   const touched = new Set(readFileSync('data/changes.csv', 'utf8').split('\n').filter((l) => l.startsWith(day)).map((l) => l.split(',')[1].toLowerCase()));
   // Everything once a week, otherwise only hub pages and companies with news.
