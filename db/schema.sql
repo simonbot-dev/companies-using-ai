@@ -9,6 +9,7 @@ create table if not exists company (
   qid text unique,
   domain text not null,
   pending_domain text,
+  pending_since date,
   country text,
   industry text,
   indexes text[] not null default '{}',
@@ -16,6 +17,8 @@ create table if not exists company (
   added_on date not null default current_date,
   updated_on date not null default current_date
 );
+
+alter table company add column if not exists pending_since date;
 
 -- One row per uninterrupted sighting of a signal.
 -- kind: txt | mx | spf | robots | llms
@@ -167,11 +170,17 @@ begin
   update t_c t set id = c.id from company c where t.id is null and c.qid = t.qid;
 
   update company c set name=t.name, ticker=t.ticker, exchange=t.exchange, country=t.country, industry=t.industry, indexes=t.indexes, listed=true, updated_on=current_date,
+    pending_since = case when t.domain = c.domain then null when c.pending_domain = t.domain then c.pending_since else current_date end,
     pending_domain = case when t.domain = c.domain then null else t.domain end
-  from t_c t where t.id = c.id and (c.pending_domain is distinct from t.domain or t.domain = c.domain);
+  from t_c t where t.id = c.id;
+  -- Never looked at yet: no history to protect, so take the new address and page name at once.
+  update company c set domain=t.domain, slug=t.slug, pending_domain=null, pending_since=null from t_c t
+  where t.id=c.id and not exists (select 1 from checked k where k.company_id=c.id) and not exists (select 1 from company o where o.slug=t.slug and o.id<>c.id)
+    and not exists (select 1 from t_c u where u.slug=t.slug and u.qid<>t.qid);
+  update company c set cik=t.cik from t_c t where t.id=c.id and c.cik is null and t.cik is not null and not exists (select 1 from company o where o.cik=t.cik);
 
   with m as (update company c set domain=t.domain, pending_domain=null, updated_on=current_date from t_c t
-             where t.id=c.id and c.domain <> t.domain and c.pending_domain = t.domain and c.updated_on < current_date returning c.id),
+             where t.id=c.id and c.domain <> t.domain and c.pending_domain = t.domain and c.pending_since < current_date returning c.id),
        s as (update signal s set ended_on=current_date, superseded=true from m where s.company_id=m.id and s.ended_on is null),
        k as (update checked k set first_ok=null, last_ok=null, last_try=null from m where k.company_id=m.id)
   select count(*) into moved from m;

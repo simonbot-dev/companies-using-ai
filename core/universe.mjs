@@ -8,6 +8,8 @@ const INDEXES = ['DAX', 'MDAX', 'SDAX', 'TecDAX', 'FTSE 100 Index', 'FTSE 250 In
   'OMX Stockholm 30', 'OMX Helsinki 25', 'OMX Copenhagen 20', 'BEL 20', 'Austrian Traded Index', 'Nikkei 225', 'Hang Seng Index', 'S&P/ASX 200', 'S&P/TSX 60', 'BSE SENSEX', 'NIFTY 50', 'S&P 500', 'NASDAQ-100', 'Dow Jones Industrial Average'];
 const LABELS = 'SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,de,fr". }';
 const Q_CIK = `SELECT ?c ?cLabel ?cik ?site ?countryLabel ?industryLabel WHERE { ?c wdt:P5531 ?cik; wdt:P856 ?site. MINUS { ?c wdt:P576 ?gone } OPTIONAL { ?c wdt:P17 ?country } OPTIONAL { ?c wdt:P452 ?industry } ${LABELS} }`;
+const Q_US = `SELECT ?c ?cLabel ?site ?ticker ?exLabel ?countryLabel ?industryLabel WHERE { VALUES ?ex { wd:Q13677 wd:Q82059 } ?c p:P414 ?l. ?l ps:P414 ?ex; pq:P249 ?ticker. FILTER NOT EXISTS { ?l pq:P582 ?e }
+ ?c wdt:P856 ?site. MINUS { ?c wdt:P5531 ?cik } MINUS { ?c wdt:P576 ?gone } OPTIONAL { ?c wdt:P17 ?country } OPTIONAL { ?c wdt:P452 ?industry } ${LABELS} }`;
 const Q_IDX = `SELECT ?c ?cLabel ?il ?site ?ticker ?exLabel ?countryLabel ?industryLabel ?cik WHERE {
  VALUES ?il { ${INDEXES.map((l) => `"${l}"@en`).join(' ')} } ?idx rdfs:label ?il. ?c p:P361 ?m. ?m ps:P361 ?idx. FILTER NOT EXISTS { ?m pq:P582 ?e } ?c wdt:P856 ?site.
  OPTIONAL { ?c p:P414 ?l. ?l ps:P414 ?ex; pq:P249 ?ticker. FILTER NOT EXISTS { ?l pq:P582 ?e2 } } OPTIONAL { ?c wdt:P17 ?country } OPTIONAL { ?c wdt:P452 ?industry } OPTIONAL { ?c wdt:P5531 ?cik } ${LABELS} }`;
@@ -23,42 +25,56 @@ async function get(url, init = {}) {
 const sparql = async (query) => (await get('https://query.wikidata.org/sparql', { method: 'POST', headers: { accept: 'application/sparql-results+json', 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ query }) }))
   .results.bindings.map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])));
 
+const HOME = { Germany: /Frankfurt|Deutsche B|Xetra/, 'United Kingdom': /London/, France: /Paris/, Switzerland: /Swiss|SIX/, Netherlands: /Amsterdam/, Belgium: /Brussels/, Spain: /Madrid|Bolsa/, Italy: /Ital/,
+  Austria: /Wien|Vienna/, Sweden: /Stockholm/, Finland: /Helsinki/, Denmark: /Copenhagen/, Japan: /Tokyo/, Australia: /Australian/, Canada: /Toronto/, India: /India|Bombay|BSE/, "People's Republic of China": /Hong Kong/, 'Hong Kong': /Hong Kong/ };
+const EX = { 'New York Stock Exchange': 'NYSE', NASDAQ: 'Nasdaq', 'Nasdaq Stock Market': 'Nasdaq', 'Nasdaq Stockholm AB': 'Nasdaq Stockholm', 'Nasdaq Helsinki Ltd': 'Nasdaq Helsinki', 'Swiss Stock Exchange': 'SIX Swiss Exchange',
+  'Wiener Boerse AG': 'Vienna Stock Exchange', 'Italian Stock Exchange': 'Borsa Italiana', 'Deutsche Börse': 'Frankfurt Stock Exchange', 'Amsterdam Stock Exchange': 'Euronext Amsterdam', 'New Zealand Exchange Ltd': 'New Zealand Exchange' };
+const first = (name) => slugify(name.replace(/^the /i, '')).split('-')[0];
+const best = (list, cost) => list.reduce((a, b) => (cost(b) < cost(a) ? b : a));
+
 /** Pure: source rows -> companies */
-export function assemble(sec, byCik, byIndex) {
-  const col = Object.fromEntries(sec.fields.map((f, i) => [f, i])), us = new Map();
+export function assemble(sec, ...sources) {
+  const col = Object.fromEntries(sec.fields.map((f, i) => [f, i])), byCik = new Map(), byTicker = new Map();
   for (const r of sec.data) {
-    const ex = r[col.exchange]; if (!['Nasdaq', 'NYSE', 'CBOE'].includes(ex)) continue;
-    const cik = Number(r[col.cik]), t = String(r[col.ticker]);
-    if (!us.has(cik)) us.set(cik, { cik, ticker: t, exchange: ex }); // the SEC lists the main share class first
+    const exchange = r[col.exchange], cik = Number(r[col.cik]), ticker = String(r[col.ticker]);
+    if (!['Nasdaq', 'NYSE', 'CBOE'].includes(exchange)) continue;
+    if (!byCik.has(cik)) byCik.set(cik, { cik, ticker, exchange, sec: r[col.name] }); // the SEC lists the main share class first
+    byTicker.set(ticker, byCik.get(cik));
   }
-  const out = new Map(), shortest = (a, b) => (!a ? b : !b ? a : b.length < a.length ? b : a);
-  const add = (key, r, base) => {
-    const d = apex(r.site), qid = r.c.split('/').pop(); if (!d || /^Q\d+$/.test(r.cLabel)) return;
-    const o = out.get(key);
-    if (!o) out.set(key, { ...base, qid, name: r.cLabel, domain: d, country: r.countryLabel || null, industry: r.industryLabel || null, indexes: r.il ? [r.il] : [] });
-    else if (o.qid === qid) { o.domain = shortest(o.domain, d); if (r.il && !o.indexes.includes(r.il)) o.indexes.push(r.il);
-      if (r.industryLabel && (!o.industry || r.industryLabel < o.industry)) o.industry = r.industryLabel; }
-  };
-  for (const r of byCik) { const u = us.get(Number(r.cik)); if (u) add('c' + u.cik, r, u); }
-  const qidKey = new Map([...out].map(([k, v]) => [v.qid, k]));
-  for (const r of byIndex) {
-    const qid = r.c.split('/').pop(), u = r.cik && us.get(Number(r.cik));
-    if (qidKey.has(qid)) add(qidKey.get(qid), r); else if (u) add('c' + u.cik, r, u);
-    else if (r.ticker) add(qid, r, { cik: null, ticker: r.ticker, exchange: r.exLabel });
+  const items = new Map(), popular = {};
+  for (const r of sources.flat()) {
+    const qid = r.c.split('/').pop(), d = apex(r.site); if (!d || /^Q\d+$/.test(r.cLabel)) continue;
+    if (!items.has(qid)) items.set(qid, { qid, name: r.cLabel, domains: new Set(), industries: new Set(), indexes: new Set(), listings: [], country: null, us: null });
+    const o = items.get(qid), ex = EX[r.exLabel] || r.exLabel;
+    o.domains.add(d); if (r.il) o.indexes.add(r.il); o.country ||= r.countryLabel || null;
+    if (r.industryLabel && !/^Q\d+$|Classification/.test(r.industryLabel)) o.industries.add(r.industryLabel);
+    if (r.ticker) o.listings.push({ ticker: r.ticker, exchange: ex });
+    if (r.cik) o.us ||= byCik.get(Number(r.cik)) || null;
+    // Tickers get reused, so a ticker alone only counts when the names agree too.
+    const t = !r.cik && /^(NYSE|Nasdaq)$/.test(ex) && byTicker.get(r.ticker); if (t && first(t.sec) === first(r.cLabel)) o.us ||= t;
   }
-  const seen = new Set(); // one item per Wikidata entity
-  return [...out.values()].filter((o) => !seen.has(o.qid) && seen.add(o.qid)).map((o) => ({ ...o, industry: /^Q\d+$/.test(o.industry) ? null : o.industry, slug: slugify(`${o.name} ${o.ticker}`), indexes: o.indexes.sort() }));
+  for (const o of items.values()) for (const i of o.industries) popular[i] = (popular[i] || 0) + 1;
+  const out = [], taken = new Set();
+  for (const o of [...items.values()].sort((a, b) => b.indexes.size - a.indexes.size)) {
+    const home = HOME[o.country], abroad = o.indexes.size ? o.listings.filter((l) => l.exchange && !/^(NYSE|Nasdaq)$/.test(l.exchange)) : [];
+    const list = o.us || (abroad.length && best(abroad, (l) => (home?.test(l.exchange) ? 0 : /OTC/.test(l.exchange) ? 2 : 1))); if (!list) continue;
+    const key = o.us ? `c${o.us.cik}` : o.qid; if (taken.has(key)) continue; taken.add(key);
+    const f = first(o.name), domain = best([...o.domains], (d) => (d.replace(/-/g, '').startsWith(f) ? 0 : 1000) + (d.endsWith('.com') ? 0 : 100) + d.length);
+    out.push({ slug: slugify(`${o.name} ${list.ticker}`), name: o.name, ticker: list.ticker, exchange: list.exchange, cik: list.cik ?? null, qid: o.qid, domain, country: o.country,
+      industry: o.industries.size ? best([...o.industries], (i) => -popular[i]) : null, indexes: [...o.indexes].sort() });
+  }
+  return out;
 }
 
-export const load = async () => [await get('https://www.sec.gov/files/company_tickers_exchange.json'), await sparql(Q_CIK), await sparql(Q_IDX)];
+export const load = async () => [await get('https://www.sec.gov/files/company_tickers_exchange.json'), await sparql(Q_CIK), await sparql(Q_IDX), await sparql(Q_US)];
 
 export async function universe(src = load) {
   const [{ id: run }] = await sql(`insert into run(job) values ('universe') returning id`);
   let ok = true, note = null, stats = {};
   try {
-    const [sec, a, b] = await src();
-    const list = assemble(sec, a, b);
-    stats = { sec: sec.data.length, wikidata: a.length, index: b.length, companies: list.length };
+    const [sec, ...rows] = await src();
+    const list = assemble(sec, ...rows);
+    stats = { sec: sec.data.length, wikidata: rows.map((r) => r.length), companies: list.length };
     const [{ n }] = await sql('select count(*)::int n from company where listed');
     if (list.length < Math.max(1000, n * 0.9)) throw new Error(`only ${list.length} companies, had ${n}: kept the old list`);
     const [{ u }] = await sql('select upsert_companies($1::jsonb) as u', [JSON.stringify(list)]);

@@ -98,7 +98,7 @@ export function robotsBlocked(text, bots = AI_BOTS) {
 export const isLlmsTxt = (text) => !/^\s*(<|\{)/.test(text) && /^\uFEFF?(\s*|(?:.*\n){0,5})#\s+\S/.test(text.slice(0, 2000));
 export const looksHtml = (text) => /^\s*<(!doctype|html|head|\?xml|body|script|meta)/i.test(text);
 
-const SLD = /\.(co|com|net|org|gov|ac|or|ne)\.[a-z]{2}$/;
+const SLD = /\.(co|com|net|org|gov|ac|or|ne|bank)\.[a-z]{2}$/;
 const SHARED = /^(facebook|linkedin|twitter|x|instagram|youtube|wikipedia|google|blogspot|wordpress|wixsite|github|archive)\.(com|org|io)$/;
 /** Website URL -> registrable domain, or null when it isn't the company's own */
 export function apex(url) {

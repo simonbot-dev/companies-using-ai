@@ -74,15 +74,23 @@ const wd = (n) => Array.from({ length: n }, (_, i) => ({ c: `http://www.wikidata
 test('company list: joins, keeps the main share class, drops OTC and items without a name', () => {
   const l = assemble(sec(3), [...wd(3), { c: 'x/Q50', cLabel: 'Q50', cik: '2', site: 'https://bad.com' }, { c: 'x/Q9', cLabel: 'Otc', cik: '99999', site: 'https://otc.com' }],
     [{ c: 'x/Q1', cLabel: 'Company 0', il: 'S&P 500', site: 'https://www.co0.com' }, { c: 'x/Q77', cLabel: 'Siemens', il: 'DAX', ticker: 'SIE', exLabel: 'Frankfurt Stock Exchange', site: 'https://siemens.com', countryLabel: 'Germany' }]);
-  assert.equal(l.length, 4); assert.deepEqual(l[0].indexes, ['S&P 500']); assert.equal(l[0].ticker, 'T0'); assert.equal(l[3].slug, 'siemens-sie');
+  assert.equal(l.length, 4); const by = Object.fromEntries(l.map((c) => [c.name, c])); assert.deepEqual(by['Company 0'].indexes, ['S&P 500']); assert.equal(by['Company 0'].ticker, 'T0'); assert.equal(by.Siemens.slug, 'siemens-sie');
+});
+test('company list: home listing, own domain, reused tickers', () => {
+  const s = { fields: ['cik', 'name', 'ticker', 'exchange'], data: [[7, 'MERCK & CO., INC.', 'MRK', 'NYSE'], [8, 'Newco Holdings', 'OLD', 'NYSE']] }, i = 'x/Q1', g = { c: i, cLabel: 'Infineon Technologies', il: 'DAX', countryLabel: 'Germany' };
+  const l = assemble(s, [{ c: 'x/Q2', cLabel: 'Merck & Co.', cik: '7', site: 'https://www.msd.no' }, { c: 'x/Q2', cLabel: 'Merck & Co.', cik: '7', site: 'https://www.merck.com' }],
+    [{ ...g, ticker: '1IFX', exLabel: 'Italian Stock Exchange', site: 'https://www.infineon.cn' }, { ...g, ticker: 'IFX', exLabel: 'Frankfurt Stock Exchange', site: 'https://www.infineon.com' }],
+    [{ c: 'x/Q3', cLabel: 'Defunct Corp', ticker: 'OLD', exLabel: 'New York Stock Exchange', site: 'https://defunct.com' }]);
+  assert.deepEqual(l.map((c) => [c.name, c.ticker, c.exchange, c.domain]), [['Infineon Technologies', 'IFX', 'Frankfurt Stock Exchange', 'infineon.com'], ['Merck & Co.', 'MRK', 'NYSE', 'merck.com']]);
 });
 test('company list refresh: bad source keeps the old list, a moved website needs two refreshes', { skip }, async () => {
   assert.equal((await universe(async () => [sec(10), wd(10), []])).ok, false);
   const good = await universe(async () => [sec(1200), wd(1200), []]); assert.equal(good.ok, true, good.note); assert.equal(good.stats.added, 1200); assert.equal(good.stats.left, 30);
+  await sql(`insert into checked(company_id,part,first_ok) select id,'dns',current_date from company on conflict do nothing`);
   const moved = wd(1200); moved[5].site = 'https://new-home.com';
   await universe(async () => [sec(1200), moved, []]);
   assert.equal((await sql(`select domain from company where cik=6`))[0].domain, 'co5.com');
-  await sql(`update company set updated_on = current_date - 30`);
+  await sql(`update company set pending_since = current_date - 30`);
   assert.equal((await universe(async () => [sec(1200), moved, []])).stats.moved, 1);
   assert.equal((await sql(`select domain from company where cik=6`))[0].domain, 'new-home.com');
 });
