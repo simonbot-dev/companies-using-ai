@@ -1,0 +1,33 @@
+# Every morning: fetch the night's data from Neon, keep it in git, rebuild the site. The daily commit also keeps this schedule alive.
+# If Neon or the data looks wrong, the site stays as it was. No third-party actions and no secrets, so nothing here expires.
+name: Daily
+on:
+  schedule:
+    - cron: '23 6 * * *'
+    - cron: '23 14 * * *' # second chance; does nothing new when the morning run worked
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+concurrency: daily
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        run: |
+          git init -q -b main . && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Fetch the data
+        run: node scripts/core.mjs export
+      - name: Build
+        run: node site/build.mjs dist/export.json _site
+      - name: Keep the data in git
+        run: |
+          git add data && git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -qm "Data for $(node -p 'require("./data/meta.json").day')"
+          for i in 1 2 3; do git push -q origin HEAD:main && exit 0; git pull -q --rebase --depth 50 origin main; done; exit 1
+      - name: Publish
+        run: node scripts/publish.mjs

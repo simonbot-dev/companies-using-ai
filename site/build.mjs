@@ -96,7 +96,7 @@ for (const d of months) { const l = m.events.filter((e) => e.day.startsWith(d));
 // ---- data files
 const csv = (rows) => rows.map((r) => r.map((v) => (v = String(v ?? ''), /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)).join(',')).join('\n') + '\n';
 const files = {
-  'companies.csv': csv([['ticker', 'exchange', 'name', 'domain', 'country', 'cik', 'wikidata', 'indexes', 'ai_vendors', 'ai_crawlers_blocked', 'blocks_all_crawlers', 'llms_txt', 'dns_checked', 'robots_checked'], ...m.live.map((c) => [c.ticker, c.exchange, c.name, c.domain, c.country, c.cik, c.qid, c.indexes.join('|'), c.ai.map((v) => v.key).join('|'), c.bots.map((b) => b.key).join('|'), c.parts.robots?.last ? !!c.allBots : '', c.parts.llms?.last ? !!c.llms : '', c.parts.dns.last, c.parts.robots?.last])]),
+  'companies.csv': csv([['ticker', 'exchange', 'name', 'domain', 'country', 'cik', 'wikidata', 'indexes', 'ai_vendors', 'ai_crawlers_blocked', 'blocks_all_crawlers', 'llms_txt'], ...m.live.map((c) => [c.ticker, c.exchange, c.name, c.domain, c.country, c.cik, c.qid, c.indexes.join('|'), c.ai.map((v) => v.key).join('|'), c.bots.map((b) => b.key).join('|'), c.parts.robots?.last ? !!c.allBots : '', c.parts.llms?.last ? !!c.llms : ''])]),
   'evidence.csv': csv([['ticker', 'name', 'type', 'item', 'first_seen', 'already_there_at_first_check'], ...m.live.flatMap((c) => [...c.ai.map((v) => ['ai_vendor', v]), ...c.bots.map((b) => ['ai_crawler_blocked', b]), ...(c.llms ? [['llms_txt', c.llms]] : []), ...c.software.map((v) => ['software', v])].map(([t, e]) => [c.ticker, c.name, t, e.key, e.first, e.baseline]))]),
   'changes.csv': csv([['date', 'ticker', 'name', 'change', 'type', 'item'], ...m.events.map((e) => [e.day, e.c.ticker, e.c.name, e.change, { txt: vendor(e.key).ai ? 'ai_vendor' : 'software', robots: 'ai_crawler_blocked', llms: 'llms_txt' }[e.kind], e.key])]),
 };
@@ -154,6 +154,7 @@ write('404.html', `<!doctype html><meta charset="utf-8"><meta name="viewport" co
 const byDay = [...new Set(m.events.map((e) => e.day))].slice(0, 30);
 write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>AI Footprint: changes at listed companies</title><id>${URL0}/</id><link href="${URL0}/feed.xml" rel="self"/><link href="${URL0}/changes/"/><updated>${byDay[0] || m.day}T06:00:00Z</updated><author><name>AI Footprint</name></author>${byDay.map((d) => { const l = m.events.filter((e) => e.day === d); return `<entry><title>${plural(l.length, 'change')} on ${date(d)}</title><id>${URL0}/changes/#${d}</id><link href="${URL0}/changes/"/><updated>${d}T06:00:00Z</updated><content type="text">${h(l.map((e) => `${e.c.name} (${e.c.ticker}) ${e.change} ${what(e)}`).join('\n'))}</content></entry>`; }).join('')}</feed>`);
 if (existsSync('site/og.png')) write('og.png', readFileSync('site/og.png'));
+if (cfg.indexnow) write(`${cfg.indexnow}.txt`, cfg.indexnow); // public by design: proves to IndexNow that the ping comes from this site
 write('.nojekyll', '');
 
 mkdirSync('data', { recursive: true });
