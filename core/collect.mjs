@@ -39,7 +39,7 @@ export async function probe({ id, domain }) {
   // 404 means "no rules". 401/403/5xx, timeouts and HTML pages tell us nothing.
   let closed = false;
   if (rob.status === 200 && !looksHtml(rob.text)) {
-    const keys = robotsBlocked(rob.text); closed = keys.includes('*');
+    const keys = robotsBlocked(rob.text); closed = keys.includes('*') || robotsBlocked(rob.text, ['AIFootprintBot']).length > 0;
     parts.robots = { status: 'ok', keys: keys.map((k) => ['robots', k]) };
   } else if (rob.status === 404 || rob.status === 410) parts.robots = { status: 'ok', keys: [] };
   else parts.robots = { status: rob.status === 200 ? 'html' : String(rob.status) };

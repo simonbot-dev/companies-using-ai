@@ -43,7 +43,9 @@ const blocks = (c) => (!c.parts.robots?.last ? '<span class="soft">not readable<
 const aiV = m.vendors.filter((v) => v.ai), softV = m.vendors.filter((v) => !v.ai), N = m.live.length;
 
 // ---- companies
-const peers = (c) => { const i = c.indexes.find((i) => m.indexes.some(([n]) => n === i)); const pool = (i ? m.indexes.find(([n]) => n === i)[1] : m.live.filter((o) => o.industry && o.industry === c.industry)).filter((o) => o !== c && o.notable);
+const SIZE = { 'S&P 500': 503, 'FTSE 100': 100, DAX: 40, 'CAC 40': 40, 'EURO STOXX 50': 50, SMI: 20, 'BEL 20': 20, 'Nasdaq-100': 101 };
+const idx = m.indexes.filter(([i, l]) => SIZE[i] && l.length >= SIZE[i] * 0.8 && l.length <= SIZE[i] * 1.03);
+const peers = (c) => { const i = c.indexes.find((i) => idx.some(([n]) => n === i)); const pool = (i ? m.indexes.find(([n]) => n === i)[1] : m.live.filter((o) => o.industry && o.industry === c.industry)).filter((o) => o !== c && o.notable);
   const at = pool.findIndex((o) => o.id > c.id), s = at < 0 ? 0 : at; return [i || c.industry, [...pool.slice(s), ...pool.slice(0, s)].slice(0, 12)]; };
 for (const c of m.live) {
   const names = c.ai.map((v) => v.name), rb = c.parts.robots?.last, blocked = c.bots.map((b) => b.key), who = [...new Set(blocked.map((b) => BOTS[b]?.[0]).filter(Boolean))];
@@ -84,8 +86,6 @@ page('ai-crawlers/', { title: 'Which AI crawlers do listed companies block? GPTB
   body: `<p class="lead"><b>${nf(any)}</b> of ${nf(R)} companies whose robots.txt we can read (${pct(any, R)}) shut out at least one AI crawler by name.</p>${table([['Crawler'], ['Operator', 'hide'], ['Companies', 'n'], ['Share']], m.bots.map(([k, l]) => [`<a href="${url.b(k)}">${k}</a><br><small>${h(BOTS[k][1])}</small>`, h(BOTS[k][0]), nf(l.length), `<div class="bar"><i style="width:${Math.max(0.6, (100 * l.length) / R).toFixed(1)}%"></i></div>`]))}<p>${nf(m.llmsReadable.filter((c) => c.llms).length)} of ${nf(m.llmsReadable.length)} companies publish an <a href="https://llmstxt.org/">llms.txt</a> file, which does the opposite: it guides AI models to the pages that matter.</p>` });
 
 // ---- indexes
-const SIZE = { 'S&P 500': 503, 'FTSE 100': 100, DAX: 40, 'CAC 40': 40, 'EURO STOXX 50': 50, SMI: 20, 'BEL 20': 20, 'Nasdaq-100': 101 };
-const idx = m.indexes.filter(([i, l]) => SIZE[i] && l.length >= SIZE[i] * 0.8 && l.length <= SIZE[i] * 1.03);
 for (const [i, l] of idx) { const w = l.filter((c) => c.ai.length), top = aiV.map((v) => [v, l.filter((c) => c.ai.some((a) => a.key === v.key)).length]).filter(([, n]) => n);
   page(`index/${url.i(i).split('/').at(-2)}/`, { title: `AI in the ${i}: which companies use ChatGPT, Claude and others`, desc: `${w.length} of ${l.length} ${i} companies we follow show an AI vendor in public DNS. ${top.slice(0, 3).map(([v, n]) => `${v.name}: ${n}`).join(', ')}.`, h1: `AI footprint of the ${i}`, long: true, crumb: [],
     body: `<p class="lead"><b>${w.length}</b> of ${l.length} companies (${pct(w.length, l.length)}) have verified their domain with at least one AI vendor: ${top.slice(0, 5).map(([v, n]) => `${h(v.name)} ${n}`).join(', ')}.</p>${table([['Company'], ['AI vendors found'], ['Crawlers blocked', 'n']], l.sort((a, b) => a.name.localeCompare(b.name)).map((c) => [co(c), tag(c), blocks(c)]))}<small>Membership comes from Wikidata and can lag behind the index provider.</small>` }); }
@@ -121,7 +121,7 @@ page('about/', { title: 'How AI Footprint measures AI use at listed companies', 
 <h2>What a record does not tell you</h2><p>A verification record means that someone with control of the company's DNS completed a setup step at some point. It does not prove a contract, a number of users or current use, and records often stay in place long after a trial. A missing record proves even less: many AI products, Microsoft Copilot among them, never need one. We also check one main domain per company, so a record on another domain is missed.</p>
 <h2>How changes are dated</h2><p>Findings from our first look at a company, on ${date(m.since)} for most, are marked as already there, because we cannot know when they began. Later findings carry the day we first saw them. We only call something removed after three good checks in a row without it. When a check fails, nothing changes.</p>
 <h2>Which companies</h2><p>${nf(N)} companies: those listed on NYSE and Nasdaq according to the SEC whose website is known to Wikidata, plus members of large European and other indexes. The list refreshes itself every month.</p>
-<h2>Who sees this</h2><p>The site is not connected to any company or vendor named here. Names and trademarks belong to their owners. Nothing here is investment advice.</p>
+<h2>Our checker</h2><p>It calls itself AIFootprintBot and opens two small text files per website each night, robots.txt and llms.txt. It keeps to robots.txt.</p><h2>Who is behind this</h2><p>The site is not connected to any company or vendor named here. Names and trademarks belong to their owners. Nothing here is investment advice.</p>
 <h2>Something wrong?</h2><p>Please <a href="${cfg.repo}/issues">open an issue</a>. The data comes from the company's own public records, so a change there shows up here within a few days by itself.</p>` });
 
 // ---- legal pages, only when the owner has filled them in
@@ -132,7 +132,7 @@ if (cfg.imprint) {
 
 // ---- home
 const cls = (c) => { const o = c.ai.some((v) => v.key === 'openai'), a = c.ai.some((v) => v.key === 'anthropic'); return o && a ? 0 : a ? 1 : o ? 2 : c.ai.length ? 3 : 4; };
-const groups = [['both', 'OpenAI and Anthropic'], ['anthropic', 'Anthropic'], ['openai', 'OpenAI'], ['other', 'another AI vendor only'], ['none', 'none found']], per = [0, 0, 0, 0, 0];
+const groups = [['both', 'OpenAI and Anthropic'], ['anthropic', 'Anthropic, not OpenAI'], ['openai', 'OpenAI, not Anthropic'], ['other', 'only other AI vendors'], ['none', 'none found']], per = [0, 0, 0, 0, 0];
 const W = 76, dots = m.live.map(cls).sort((a, b) => a - b), path = ['', '', '', '', '']; dots.forEach((g, i) => { per[g]++; path[g] += `M${(i % W) * 4} ${Math.floor(i / W) * 4}h3v3h-3z`; });
 page('', { title: 'Companies using AI: which listed companies use ChatGPT, Claude and other AI', desc: `${nf(m.withAi.length)} of ${nf(N)} listed companies show an AI vendor in their public DNS records. Look up any company by name or ticker. Updated daily, free data.`, h1: 'Which listed companies use AI? Their DNS records tell.',
   ld: [{ '@type': 'WebSite', name: 'AI Footprint', url: `${URL0}/`, description: 'Public evidence of AI use at listed companies, read daily from DNS and robots.txt.' }],
