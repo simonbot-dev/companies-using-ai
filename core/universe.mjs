@@ -51,7 +51,7 @@ export function assemble(sec, ...sources) {
     if (r.ticker) o.listings.push({ ticker: r.ticker, exchange: ex });
     if (r.cik) o.us ||= byCik.get(Number(r.cik)) || null;
     // Tickers get reused, so a ticker alone only counts when the names agree too.
-    const t = !r.cik && /^(NYSE|Nasdaq)$/.test(ex) && byTicker.get(r.ticker); if (t && first(t.sec) === first(r.cLabel)) o.us ||= t;
+    const t = !r.cik && /^(NYSE|Nasdaq)$/.test(ex) && byTicker.get(r.ticker); if (t && (/^(S&P 500|NASDAQ-100|Dow Jones)/.test(r.il) || first(t.sec) === first(r.cLabel))) o.us ||= t;
   }
   for (const o of items.values()) for (const i of o.industries) popular[i] = (popular[i] || 0) + 1;
   const out = [], taken = new Set();
