@@ -4,8 +4,10 @@ import { readFileSync, existsSync, copyFileSync } from 'node:fs';
 const cfg = JSON.parse(readFileSync('config.json', 'utf8'));
 const branch = cfg.public ? 'gh-pages' : 'preview'; // GitHub Pages serves gh-pages only
 if (!existsSync('_site/index.html')) { console.log('no new build, the site stays as it is'); process.exit(); }
+if (cfg.public && !existsSync('_site/imprint/index.html')) { console.log('::warning::no imprint in the data, the site stays as it is'); process.exit(); }
 const sh = (c, cwd) => execSync(c, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim(), remote = sh('git remote get-url origin');
-if (!cfg.public) copyFileSync('dist/export.json', '_site/export.json');
+if (cfg.public) try { sh('git push -q origin --delete preview'); } catch { /* already gone */ }
+else copyFileSync('dist/export.json', '_site/export.json');
 sh('git init -q -b gh-pages . && git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Site"', '_site');
 sh(`git push -qf "${remote}" gh-pages:${branch}`, '_site');
 console.log(`built site is on ${branch}`);

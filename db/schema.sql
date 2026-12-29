@@ -69,6 +69,9 @@ create table if not exists run (
   note text
 );
 
+-- Imprint lines and the like. Kept here and not in git, so they can be changed or removed without leaving a trace in the history.
+create table if not exists setting (key text primary key, value jsonb not null);
+
 -- TXT names we saw but do not map to a vendor yet (names only, never values).
 create table if not exists unmapped (
   key text primary key,
