@@ -1,1 +1,30 @@
 date,ticker,name,change,type,item
+2026-12-30,XPEV,XPeng,added,llms_txt,llms.txt
+2026-12-30,XPEV,XPeng,added,software,google
+2026-12-30,VET,Vermilion Energy,added,ai_vendor,anthropic
+2026-12-30,VET,Vermilion Energy,added,software,teamviewer
+2026-12-30,HAYW,Hayward Industries,added,software,adobe
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,llms_txt,llms.txt
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,workplace
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,dtm
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,atlassian
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,autodesk
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,mindmanager
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,canva
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,webex
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,wiz
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,foxit
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,adobe
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,yahoo
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,cisco
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,hcp
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,miro
+2026-12-30,TAK,Takeda Pharmaceutical Company,added,software,onetrust
+2026-12-30,GLPI,Gaming and Leisure Properties,added,software,hibp
+2026-12-30,FOXF,Fox Factory,added,software,microsoft-365
+2026-12-30,FOXF,Fox Factory,added,software,apple
+2026-12-30,FOXF,Fox Factory,added,ai_vendor,anthropic
+2026-12-30,FOXF,Fox Factory,added,software,google
+2026-12-30,RIG,Transocean,added,ai_vendor,openai
+2026-12-30,GOGO,Gogo Inflight Internet,added,software,atlassian
+2026-12-30,CMI,Cummins,added,software,atlassian

@@ -31,7 +31,7 @@ ADNT,NYSE,Adient,adient.com,United States,1670541,Q26832896,,,,false,false
 ADMA,Nasdaq,ADMA Biologics (United States),admabiologics.com,United States,1368514,Q30260263,,,,false,false
 ADM,London Stock Exchange,Admiral Group,admiralgroup.co.uk,United Kingdom,,Q267417,FTSE 100,anthropic|openai,,,
 ADBE,Nasdaq,Adobe,adobe.com,United States,796343,Q11463,S&P 500,anthropic|openai,,false,true
-ADP,Nasdaq,ADP,adp.com,United States,8670,Q489080,S&P 500,anthropic|openai,,false,
+ADP,Nasdaq,ADP,adp.com,United States,8670,Q489080,S&P 500,anthropic|openai,,false,true
 ADT,NYSE,ADT Inc.,adt.com,United States,1703056,Q290680,,,,,
 ADTN,Nasdaq,Adtran,adtran.com,United States,926282,Q4651203,,anthropic,,false,true
 AAP,NYSE,Advance Auto Parts,advanceautoparts.com,United States,1158449,Q4686051,,,,,false
@@ -580,7 +580,7 @@ ENB,NYSE,Enbridge,enbridge.com,Canada,895728,Q1339966,,,,false,false
 ECPG,Nasdaq,Encore Capital Group,encorecapital.com,United States,1084961,Q5375543,,,,false,false
 ELEZF,OTC Markets Group,Endesa,endesa.com,Spain,,Q1275336,IBEX 35,,,false,true
 ENEL,Borsa Italiana,Enel,enel.com,Italy,,Q651222,EURO STOXX 50|FTSE MIB,,,false,false
-ENR,NYSE,"Energizer Holdings, Inc.",energizerholdings.com,United States,1632790,Q1200840,,,,false,
+ENR,NYSE,"Energizer Holdings, Inc.",energizerholdings.com,United States,1632790,Q1200840,,,,false,false
 ENS,NYSE,EnerSys,enersys.com,United States,1289308,Q1341588,,anthropic|openai,,false,false
 ENGI,Euronext Paris,Engie,engie.com,France,,Q13416787,CAC 40|EURO STOXX 50,,,false,true
 E,NYSE,Eni,eni.com,Italy,1002242,Q565594,EURO STOXX 50|FTSE MIB,,,false,false
@@ -614,7 +614,7 @@ EVER,Nasdaq,EverQuote,everquote.com,,1640428,Q28405655,,anthropic|openai,,false,
 ES,NYSE,Eversource Energy,eversource.com,United States,72741,Q3344199,S&P 500,openai,,false,false
 MRAM,Nasdaq,Everspin Technologies,everspin.com,United States,1438423,Q5417351,,,,false,false
 EVO,Nasdaq Stockholm,Evolution AB,evolution.com,Sweden,,Q105965579,OMX Stockholm 30,anthropic|mistral,,false,false
-EVKIF,OTC Markets Group,Evonik Industries,evonik.com,Germany,,Q473513,MDAX,anthropic,,,false
+EVKIF,OTC Markets Group,Evonik Industries,evonik.com,Germany,,Q473513,MDAX,anthropic,,false,false
 EVTCY,OTC Markets Group,Evotec,evotec.com,Germany,,Q1382629,SDAX|TecDAX,,,false,false
 EVR,London Stock Exchange,Evraz,evraz.com,United Kingdom,,Q1382653,FTSE 100,,,,false
 XGN,Nasdaq,Exagen Inc.,exagen.com,United States,1274737,Q106435940,,anthropic,,false,false
@@ -797,7 +797,7 @@ HAG,Frankfurt Stock Exchange,Hensoldt AG,hensoldt.net,Germany,,Q21236526,MDAX|Te
 HLF,NYSE,Herbalife,herbalife.com,United States,1180262,Q572948,,anthropic,,false,
 MLKN,Nasdaq,Herman Miller,hermanmiller.com,United States,66382,Q489469,,anthropic,,false,false
 RMS,Euronext Paris,Hermès,hermes.com,France,,Q843887,CAC 40|EURO STOXX 50,,,false,
-HTZ,Nasdaq,Hertz Car Sales,hertzcarsales.com,United States,1657853,Q18349283,,,,,true
+HTZ,Nasdaq,Hertz Car Sales,hertzcarsales.com,United States,1657853,Q18349283,,,,false,true
 HPE,NYSE,Hewlett Packard Enterprise,hpe.com,United States,1645590,Q19923099,S&P 500,anthropic,,,
 HPQ,NYSE,Hewlett-Packard,hp.com,United States,47217,Q80978,S&P 500,perplexity,,false,false
 DINO,NYSE,HF Sinclair,hfsinclair.com,United States,1915657,Q5881864,S&P 500,,,false,false
@@ -949,7 +949,7 @@ KKR,NYSE,Kohlberg Kravis Roberts,kkr.com,United States,1404912,Q1570773,,anthrop
 PHG,NYSE,Koninklijke Philips NV,philips.com,Netherlands,313216,Q170416,,openai,,false,false
 KTB,NYSE,Kontoor Brands,kontoorbrands.com,United States,1760965,Q96386259,,,,false,false
 KOPN,Nasdaq,Kopin Corporation,kopin.com,United States,771266,Q16998645,,anthropic,,false,true
-KEP,NYSE,Korea Electric Power Corporation,kepco.co.kr,South Korea,887225,Q486737,,,,,
+KEP,NYSE,Korea Electric Power Corporation,kepco.co.kr,South Korea,887225,Q486737,,,,false,false
 KFY,NYSE,Korn Ferry,kornferry.com,Germany,56679,Q1728446,,anthropic|openai|cursor,Bytespider,false,true
 KRNT,Nasdaq,Kornit Digital,kornit.com,Israel,1625791,Q6432445,,anthropic|openai|cursor,,false,true
 KOSS,Nasdaq,Koss Corporation,koss.com,United States,56701,Q1672602,,,,false,true
@@ -1652,7 +1652,7 @@ TSCO,Nasdaq,Tractor Supply Company,tractorsupply.com,United States,916365,Q15109
 TTD,Nasdaq,Trade Desk,thetradedesk.com,United States,1671933,Q60744565,,anthropic|openai|cursor,,false,true
 TAC,NYSE,TransAlta Corporation,transalta.com,Canada,1144800,Q2448801,,anthropic,,false,false
 TDG,NYSE,TransDigm Group Inc.,transdigm.com,United States,1260221,Q7833612,S&P 500,,,false,false
-RIG,NYSE,Transocean,deepwater.com,Switzerland,1451505,Q686785,SMI,anthropic,,false,false
+RIG,NYSE,Transocean,deepwater.com,Switzerland,1451505,Q686785,SMI,anthropic|openai,,false,false
 TRU,NYSE,TransUnion,transunion.com,United States,1552033,Q7833641,,anthropic|openai|cursor,,,
 8TRA,Frankfurt Stock Exchange,Traton,traton.com,Germany,,Q28228137,MDAX,,,false,false
 TZOO,Nasdaq,Travelzoo,travelzoo.com,United States,1133311,Q7836120,,,,,
@@ -2084,7 +2084,7 @@ FNB,NYSE,FNB Corporation,fnb-online.com,United States,37808,Q5426765,,,,false,tr
 FRSX,Nasdaq,foresight automotive LTD,foresightauto.com,Israel,1691221,Q96574751,,,,,
 FOR,NYSE,Forestar Group,forestar.com,,1406587,Q5469210,,anthropic,,false,false
 FORR,Nasdaq,Forrester,forrester.com,United States,1023313,Q829961,,,,false,false
-FOXF,Nasdaq,Fox Factory,ridefox.com,United States,1424929,Q282997,,,,false,true
+FOXF,Nasdaq,Fox Factory,ridefox.com,United States,1424929,Q282997,,anthropic,,false,true
 FRHC,Nasdaq,Freedom Holding,freedomholdingcorp.com,Russia,924805,Q21843099,,anthropic,,false,false
 ULCC,Nasdaq,Frontier Airlines,flyfrontier.com,United States,1670076,Q1139541,,,,false,false
 FRO,NYSE,Frontline,frontlineplc.cy,Cyprus,913290,Q529157,,,,false,false
@@ -2168,7 +2168,7 @@ LAZ,NYSE,Lazard,lazard.com,Canada,1311370,Q637440,,anthropic|openai|perplexity|g
 LEGN,Nasdaq,Legend Biotech,legendbiotech.com,United States,1801198,Q104188375,,anthropic,,false,false
 DRS,Nasdaq,Leonardo DRS,leonardodrs.com,United States,1833756,Q112038007,,,,false,false
 LEVI,NYSE,Levi Strauss & Co.,levi.com,United States,94845,Q127962,,,,false,false
-LPL,NYSE,LG Display,lgdisplay.com,South Korea,1290109,Q483006,,openai,,,false
+LPL,NYSE,LG Display,lgdisplay.com,South Korea,1290109,Q483006,,openai,,false,false
 LI,Nasdaq,Li Auto,lixiang.com,,1791706,Q98139925,,,,,false
 LSPD,NYSE,Lightspeed,lightspeedhq.com,Canada,1823306,Q18635265,,openai|cursor,,false,false
 LMB,Nasdaq,Limbach Holdings,limbachinc.com,United States,1606163,Q120946412,,,,false,false
@@ -2340,7 +2340,7 @@ SUNB,NYSE,Sunbelt Rentals,sunbeltrentals.com,United States,2083785,Q4805956,,ant
 SGRY,Nasdaq,Surgery Partners,surgerypartners.com,United States,1638833,Q124668353,,,,false,false
 SWVL,Nasdaq,Swvl,swvl.com,Egypt,1875609,Q73312516,,anthropic,,false,false
 SYM,Nasdaq,Symbotic,symbotic.com,United States,1837240,Q112892574,,,,false,false
-TAK,NYSE,Takeda Pharmaceutical Company,takeda.com,Japan,1395064,Q899133,,,,false,false
+TAK,NYSE,Takeda Pharmaceutical Company,takeda.com,Japan,1395064,Q899133,,,,false,true
 TLN,Nasdaq,Talen Energy,talenenergy.com,United States,1622536,Q20687182,,openai,,false,false
 TALO,NYSE,Talos Energy,talosenergy.com,United States,1724965,Q39055285,,anthropic,,false,false
 TRP,NYSE,TC Energy,tcenergy.com,Canada,1232384,Q1516108,,perplexity,,false,false
@@ -2400,7 +2400,7 @@ VECO,Nasdaq,Veeco,veeco.com,United States,103145,Q1665653,,,,false,false
 VLTO,NYSE,Veralto Corporation,veralto.com,,1967680,Q124721239,,anthropic|openai,,false,false
 VSTM,Nasdaq,Verastem Oncology,verastem.com,United States,1526119,Q30289308,,anthropic|openai,,false,false
 VCEL,Nasdaq,Vericel,vcel.com,United States,887359,Q19604609,,openai,,false,false
-VET,NYSE,Vermilion Energy,vermilionenergy.com,,1293135,Q7921589,,,,false,false
+VET,NYSE,Vermilion Energy,vermilionenergy.com,,1293135,Q7921589,,anthropic,,false,false
 VSNT,Nasdaq,Versant,versantmedia.com,United States,2067876,Q135832869,,openai|cursor,,false,false
 EVTL,NYSE,Vertical Aerospace,vertical-aerospace.com,,1867102,Q60754620,,anthropic|openai,,false,false
 VRT,NYSE,Vertiv,vertiv.com,United States,1674101,Q5370909,,,,false,true
@@ -2429,7 +2429,7 @@ WRAP,Nasdaq,WRAP Technologies,wrap.com,United States,1702924,Q106641474,,,,false
 WSFS,Nasdaq,WSFS Bank,wsfsbank.com,United States,828944,Q7955609,,,,false,false
 XHR,NYSE,Xenia Hotels and Resorts,xeniareit.com,,1616000,Q21021003,,anthropic,,false,false
 XOS,Nasdaq,"Xos, Inc.",xostrucks.com,United States,1819493,Q126325758,,anthropic,,false,false
-XPEV,NYSE,XPeng,xpeng.com,People's Republic of China,1810997,Q63035278,,,,false,false
+XPEV,NYSE,XPeng,xpeng.com,People's Republic of China,1810997,Q63035278,,,,false,true
 XTND,NYSE,Xtend AI Robotics,xtend.me,United States,2111860,Q141379324,,anthropic|openai|cursor,,false,true
 XTLB,Nasdaq,XTL Bio,xtlbio.com,Israel,1023549,Q96482054,,,,false,false
 YUMC,NYSE,Yum China,yumchina.com,United States,1673358,Q30645592,,,,,false

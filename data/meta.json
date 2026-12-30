@@ -1,11 +1,79 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "since": "2026-12-29",
  "companies": 2447,
- "withAi": 1289,
- "pages": 1761,
- "db_bytes": 17997824,
+ "withAi": 1291,
+ "pages": 1766,
+ "db_bytes": 19513344,
  "last_runs": [
+  {
+   "job": "collect",
+   "at": "2026-12-30T04:17:03.486349+00:00",
+   "ok": true,
+   "stats": {
+    "day": "2026-12-30",
+    "dns": 0,
+    "done": 0,
+    "held": [],
+    "llms": 0,
+    "todo": 0,
+    "ended": 0,
+    "robots": 0,
+    "seconds": 0
+   },
+   "note": null
+  },
+  {
+   "job": "collect",
+   "at": "2026-12-30T03:17:03.605888+00:00",
+   "ok": true,
+   "stats": {
+    "day": "2026-12-30",
+    "dns": 0,
+    "done": 0,
+    "held": [],
+    "llms": 0,
+    "todo": 0,
+    "ended": 0,
+    "robots": 0,
+    "seconds": 0
+   },
+   "note": null
+  },
+  {
+   "job": "collect",
+   "at": "2026-12-30T02:17:03.48191+00:00",
+   "ok": true,
+   "stats": {
+    "day": "2026-12-30",
+    "dns": 0,
+    "done": 0,
+    "held": [],
+    "llms": 0,
+    "todo": 0,
+    "ended": 0,
+    "robots": 0,
+    "seconds": 0
+   },
+   "note": null
+  },
+  {
+   "job": "collect",
+   "at": "2026-12-30T01:17:04.111035+00:00",
+   "ok": true,
+   "stats": {
+    "day": "2026-12-30",
+    "dns": 2447,
+    "done": 2449,
+    "held": [],
+    "llms": 1961,
+    "todo": 2449,
+    "ended": 0,
+    "robots": 1936,
+    "seconds": 209
+   },
+   "note": null
+  },
   {
    "job": "collect",
    "at": "2026-12-29T16:32:02.360014+00:00",
@@ -38,73 +106,6 @@
      1690
     ],
     "companies": 2449
-   },
-   "note": null
-  },
-  {
-   "job": "collect",
-   "at": "2026-12-29T16:25:03.011766+00:00",
-   "ok": true,
-   "stats": {
-    "day": "2026-12-29",
-    "dns": 1239,
-    "done": 1240,
-    "held": [],
-    "llms": 1052,
-    "todo": 1433,
-    "ended": 0,
-    "robots": 1037,
-    "seconds": 126
-   },
-   "note": null
-  },
-  {
-   "job": "collect",
-   "at": "2026-12-29T16:20:04.489413+00:00",
-   "ok": true,
-   "stats": {
-    "day": "2026-12-29",
-    "dns": 2431,
-    "done": 2433,
-    "held": [],
-    "llms": 1963,
-    "todo": 2433,
-    "ended": 0,
-    "robots": 1927,
-    "seconds": 671
-   },
-   "note": null
-  },
-  {
-   "job": "universe",
-   "at": "2026-12-29T16:18:02.257221+00:00",
-   "ok": true,
-   "stats": {
-    "sec": 10301,
-    "left": 34,
-    "added": 568,
-    "moved": 0,
-    "wikidata": [
-     5076,
-     3507,
-     1690
-    ],
-    "companies": 2433
-   },
-   "note": null
-  },
-  {
-   "job": "universe",
-   "at": "2026-12-29T16:14:02.610776+00:00",
-   "ok": true,
-   "stats": {
-    "sec": 10301,
-    "left": 0,
-    "added": 1899,
-    "index": 3507,
-    "moved": 0,
-    "wikidata": 5076,
-    "companies": 1900
    },
    "note": null
   }

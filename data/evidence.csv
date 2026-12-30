@@ -360,6 +360,7 @@ ADBE,Adobe,software,work-accounts,2026-12-29,true
 ADBE,Adobe,software,zapier,2026-12-29,true
 ADP,ADP,ai_vendor,anthropic,2026-12-29,true
 ADP,ADP,ai_vendor,openai,2026-12-29,true
+ADP,ADP,llms_txt,llms.txt,2026-12-30,true
 ADP,ADP,software,adobe,2026-12-29,true
 ADP,ADP,software,amazon-ses,2026-12-29,true
 ADP,ADP,software,apple,2026-12-29,true
@@ -5652,6 +5653,7 @@ CUBE,CubeSmart,software,mailgun,2026-12-29,true
 CUBE,CubeSmart,software,microsoft-365,2026-12-29,true
 CUBE,CubeSmart,software,azure,2026-12-29,true
 CUBE,CubeSmart,software,twilio,2026-12-29,true
+CMI,Cummins,software,atlassian,2026-12-30,false
 CMI,Cummins,software,proofpoint,2026-12-29,true
 CVRX,CVRx (United States),ai_vendor,anthropic,2026-12-29,true
 CVRX,CVRx (United States),ai_vendor,openai,2026-12-29,true
@@ -8693,6 +8695,7 @@ GMED,Globus Medical,software,smartsheet,2026-12-29,true
 GMED,Globus Medical,software,teamviewer,2026-12-29,true
 GOGO,Gogo Inflight Internet,ai_vendor,anthropic,2026-12-29,true
 GOGO,Gogo Inflight Internet,software,marketo,2026-12-29,true
+GOGO,Gogo Inflight Internet,software,atlassian,2026-12-30,false
 GOGO,Gogo Inflight Internet,software,dtm,2026-12-29,true
 GOGO,Gogo Inflight Internet,software,google,2026-12-29,true
 GOGO,Gogo Inflight Internet,software,hackerone,2026-12-29,true
@@ -19721,6 +19724,7 @@ TDG,TransDigm Group Inc.,software,apple,2026-12-29,true
 TDG,TransDigm Group Inc.,software,microsoft-365,2026-12-29,true
 TDG,TransDigm Group Inc.,software,postmark,2026-12-29,true
 RIG,Transocean,ai_vendor,anthropic,2026-12-29,true
+RIG,Transocean,ai_vendor,openai,2026-12-30,false
 RIG,Transocean,software,apple,2026-12-29,true
 RIG,Transocean,software,google,2026-12-29,true
 RIG,Transocean,software,proofpoint,2026-12-29,true
@@ -24119,8 +24123,12 @@ FORR,Forrester,software,google,2026-12-29,true
 FORR,Forrester,software,microsoft-365,2026-12-29,true
 FORR,Forrester,software,pendo,2026-12-29,true
 FORR,Forrester,software,pexip-ms-tenant,2026-12-29,true
+FOXF,Fox Factory,ai_vendor,anthropic,2026-12-30,false
 FOXF,Fox Factory,llms_txt,llms.txt,2026-12-29,true
+FOXF,Fox Factory,software,apple,2026-12-30,false
+FOXF,Fox Factory,software,google,2026-12-30,false
 FOXF,Fox Factory,software,klaviyo,2026-12-29,true
+FOXF,Fox Factory,software,mailgun,2026-12-30,false
 FOXF,Fox Factory,software,microsoft-365,2026-12-29,true
 FOXF,Fox Factory,software,shopify,2026-12-29,true
 FRHC,Freedom Holding,ai_vendor,anthropic,2026-12-29,true
@@ -24147,6 +24155,7 @@ GLPI,Gaming and Leisure Properties,ai_vendor,anthropic,2026-12-29,true
 GLPI,Gaming and Leisure Properties,ai_vendor,openai,2026-12-29,true
 GLPI,Gaming and Leisure Properties,software,adobe,2026-12-29,true
 GLPI,Gaming and Leisure Properties,software,dropbox,2026-12-29,true
+GLPI,Gaming and Leisure Properties,software,hibp,2026-12-30,false
 GLPI,Gaming and Leisure Properties,software,microsoft-365,2026-12-29,true
 GLPI,Gaming and Leisure Properties,software,zoom,2026-12-29,true
 GCL,GCL,llms_txt,llms.txt,2026-12-29,true
@@ -24499,6 +24508,7 @@ HMY,Harmony Gold,software,globalsign,2026-12-29,true
 HMY,Harmony Gold,software,microsoft-365,2026-12-29,true
 HMY,Harmony Gold,software,mimecast,2026-12-29,true
 HAYW,Hayward Industries,ai_vendor,anthropic,2026-12-29,true
+HAYW,Hayward Industries,software,adobe,2026-12-30,false
 HAYW,Hayward Industries,software,apple,2026-12-29,true
 HAYW,Hayward Industries,software,google,2026-12-29,true
 HAYW,Hayward Industries,software,microsoft-365,2026-12-29,true
@@ -26599,10 +26609,26 @@ SYM,Symbotic,software,miro,2026-12-29,true
 SYM,Symbotic,software,proofpoint,2026-12-29,true
 SYM,Symbotic,software,smartsheet,2026-12-29,true
 SYM,Symbotic,software,zoom,2026-12-29,true
+TAK,Takeda Pharmaceutical Company,llms_txt,llms.txt,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,adobe,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,atlassian,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,autodesk,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,canva,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,cisco,2026-12-30,false
 TAK,Takeda Pharmaceutical Company,software,docusign,2026-12-29,true
+TAK,Takeda Pharmaceutical Company,software,dtm,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,foxit,2026-12-30,false
 TAK,Takeda Pharmaceutical Company,software,google,2026-12-29,true
+TAK,Takeda Pharmaceutical Company,software,hcp,2026-12-30,false
 TAK,Takeda Pharmaceutical Company,software,microsoft-365,2026-12-29,true
+TAK,Takeda Pharmaceutical Company,software,mindmanager,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,miro,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,onetrust,2026-12-30,false
 TAK,Takeda Pharmaceutical Company,software,proofpoint,2026-12-29,true
+TAK,Takeda Pharmaceutical Company,software,webex,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,wiz,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,workplace,2026-12-30,false
+TAK,Takeda Pharmaceutical Company,software,yahoo,2026-12-30,false
 TLN,Talen Energy,ai_vendor,openai,2026-12-29,true
 TLN,Talen Energy,software,adobe,2026-12-29,true
 TLN,Talen Energy,software,microsoft-365,2026-12-29,true
@@ -27213,6 +27239,9 @@ VCEL,Vericel,software,jamf,2026-12-29,true
 VCEL,Vericel,software,mailgun,2026-12-29,true
 VCEL,Vericel,software,microsoft-365,2026-12-29,true
 VCEL,Vericel,software,sendgrid,2026-12-29,true
+VET,Vermilion Energy,ai_vendor,anthropic,2026-12-30,false
+VET,Vermilion Energy,software,microsoft-365,2026-12-30,false
+VET,Vermilion Energy,software,teamviewer,2026-12-30,false
 VSNT,Versant,ai_vendor,openai,2026-12-29,true
 VSNT,Versant,ai_vendor,cursor,2026-12-29,true
 VSNT,Versant,software,adobe,2026-12-29,true
@@ -27477,7 +27506,10 @@ XOS,"Xos, Inc.",software,hubspot,2026-12-29,true
 XOS,"Xos, Inc.",software,facebook,2026-12-29,true
 XOS,"Xos, Inc.",software,wrike,2026-12-29,true
 XOS,"Xos, Inc.",software,zoom,2026-12-29,true
+XPEV,XPeng,llms_txt,llms.txt,2026-12-30,false
+XPEV,XPeng,software,google,2026-12-30,false
 XPEV,XPeng,software,microsoft-365,2026-12-29,true
+XPEV,XPeng,software,zendesk,2026-12-30,false
 XTND,Xtend AI Robotics,ai_vendor,anthropic,2026-12-29,true
 XTND,Xtend AI Robotics,ai_vendor,openai,2026-12-29,true
 XTND,Xtend AI Robotics,ai_vendor,cursor,2026-12-29,true
@@ -27503,6 +27535,7 @@ ZVIA,Zevia,software,klaviyo,2026-12-29,true
 ZVIA,Zevia,software,mailchimp,2026-12-29,true
 ZVIA,Zevia,software,microsoft-365,2026-12-29,true
 ZVIA,Zevia,software,azure,2026-12-29,true
+ZVIA,Zevia,software,mimecast,2026-12-30,false
 ZVIA,Zevia,software,slack,2026-12-29,true
 ZVIA,Zevia,software,wrike,2026-12-29,true
 ZVIA,Zevia,software,zendesk,2026-12-29,true
