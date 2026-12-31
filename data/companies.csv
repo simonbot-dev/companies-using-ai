@@ -34,7 +34,7 @@ ADBE,Nasdaq,Adobe,adobe.com,United States,796343,Q11463,S&P 500,anthropic|openai
 ADP,Nasdaq,ADP,adp.com,United States,8670,Q489080,S&P 500,anthropic|openai,,false,true
 ADT,NYSE,ADT Inc.,adt.com,United States,1703056,Q290680,,,,,
 ADTN,Nasdaq,Adtran,adtran.com,United States,926282,Q4651203,,anthropic,,false,true
-AAP,NYSE,Advance Auto Parts,advanceautoparts.com,United States,1158449,Q4686051,,,,,false
+AAP,NYSE,Advance Auto Parts,advanceautoparts.com,United States,1158449,Q4686051,,,,false,false
 WMS,NYSE,Advanced Drainage Systems,adspipe.com,United States,1604028,Q60745531,,,,false,false
 ADYEN,Euronext Amsterdam,Adyen,adyen.com,Netherlands,,Q4686934,AEX|EURO STOXX 50,anthropic|openai|windsurf,,false,true
 ACM,NYSE,AECOM,aecom.com,United States,868857,Q2825507,,anthropic|cursor,,false,false
@@ -248,7 +248,7 @@ BCRX,Nasdaq,BioCryst Pharmaceuticals,biocryst.com,United States,882796,Q4914611,
 BIIB,Nasdaq,Biogen,biogen.com,United States,875045,Q864338,S&P 500,,,false,true
 BMRN,Nasdaq,BioMarin Pharmaceutical,biomarin.com,United States,1048477,Q4914632,,,,false,false
 BNTX,Nasdaq,BioNTech,biontech.de,Germany,1776985,Q30256699,,,,,false
-BTDR,Nasdaq,Bitdeer,bitdeer.com,Singapore,1899123,Q133042901,,anthropic|cursor,,false,false
+BTDR,Nasdaq,Bitdeer,bitdeer.com,Singapore,1899123,Q133042901,,anthropic|openai|cursor,,false,false
 BMNR,NYSE,BitMine Immersion,bitminetech.io,,1829311,Q137983503,,anthropic,,false,false
 BJRI,Nasdaq,BJ's Restaurant & Brewery,bjsrestaurants.com,United States,1013488,Q4835755,,,,false,true
 HZN,NYSE,Black Hills Corporation,blackhillscorp.com,United States,1130464,Q880296,,,,,
@@ -2162,7 +2162,7 @@ KDP,Nasdaq,Keurig Dr Pepper,keurigdrpepper.com,United States,1418135,Q3116111,,,
 KOS,NYSE,Kosmos Energy,kosmosenergy.com,,1509991,Q16733729,,anthropic,,false,false
 KRYS,Nasdaq,"Krystal Biotech, Inc.",krystalbio.com,United States,1711279,Q124665205,,anthropic|openai,,false,false
 KLIC,Nasdaq,Kulicke & Soffa Industries,kns.com,United States,56978,Q17063707,,cursor,,false,false
-KURA,Nasdaq,Kura Oncology,kuraoncology.com,United States,1422143,Q30269121,,openai,,false,false
+KURA,Nasdaq,Kura Oncology,kuraoncology.com,United States,1422143,Q30269121,,openai,,false,true
 KD,NYSE,Kyndryl,kyndryl.com,United States,1867072,Q106581385,,anthropic|openai|cursor|perplexity|heygen,,false,false
 LAZ,NYSE,Lazard,lazard.com,Canada,1311370,Q637440,,anthropic|openai|perplexity|gc-ai,,false,false
 LEGN,Nasdaq,Legend Biotech,legendbiotech.com,United States,1801198,Q104188375,,anthropic,,false,false
@@ -2227,7 +2227,7 @@ NFE,Nasdaq,New Fortress Energy,newfortressenergy.com,,1749723,Q106239511,,anthro
 NJR,NYSE,New Jersey Resources,njresources.com,,356309,Q7009312,,anthropic|openai|perplexity,,false,true
 NEGG,Nasdaq,Newegg,newegg.com,United States,1474627,Q10856243,,anthropic|openai|cursor,,false,true
 NMAX,NYSE,Newsmax Media,newsmax.com,United States,2026478,Q11991273,,anthropic|openai,,,
-NIO,NYSE,Nio Inc.,nio.com,People's Republic of China,1736541,Q29921278,,,,,false
+NIO,NYSE,Nio Inc.,nio.com,People's Republic of China,1736541,Q29921278,,,,false,true
 NIU,Nasdaq,Niu Technologies,niu.com,People's Republic of China,1744781,Q104868523,,,,false,false
 NKTX,Nasdaq,Nkarta Therapeutics (United States),nkartatx.com,United States,1787400,Q107518637,,anthropic|openai,,false,false
 NDLS,Nasdaq,Noodles & Company,noodles.com,United States,1275158,Q7049673,,,,false,false

@@ -1,4 +1,13 @@
 date,ticker,name,change,type,item
+2026-12-31,VIAV,VIAVI Solutions,added,software,azure
+2026-12-31,NIO,Nio Inc.,added,llms_txt,llms.txt
+2026-12-31,KURA,Kura Oncology,added,llms_txt,llms.txt
+2026-12-31,LOCO,El Pollo Loco,added,software,docusign
+2026-12-31,NDAQ,"Nasdaq, Inc.",added,software,stripe
+2026-12-31,ORI,Old Republic International,added,software,knowbe4
+2026-12-31,CB,Chubb Corp.,added,software,wiz
+2026-12-31,BTDR,Bitdeer,added,ai_vendor,openai
+2026-12-31,BCH,Banco de Chile,added,software,knowbe4
 2026-12-30,XPEV,XPeng,added,llms_txt,llms.txt
 2026-12-30,XPEV,XPeng,added,software,google
 2026-12-30,VET,Vermilion Energy,added,ai_vendor,anthropic

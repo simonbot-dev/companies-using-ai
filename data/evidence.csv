@@ -2458,6 +2458,7 @@ BBVA,Banco Bilbao Vizcaya Argentaria,software,teamviewer,2026-12-29,true
 BCH,Banco de Chile,software,atlassian,2026-12-29,true
 BCH,Banco de Chile,software,globalsign,2026-12-29,true
 BCH,Banco de Chile,software,google,2026-12-29,true
+BCH,Banco de Chile,software,knowbe4,2026-12-31,false
 BCH,Banco de Chile,software,facebook,2026-12-29,true
 BCH,Banco de Chile,software,microsoft-365,2026-12-29,true
 BCH,Banco de Chile,software,azure,2026-12-29,true
@@ -2922,6 +2923,7 @@ BNTX,BioNTech,software,proofpoint,2026-12-29,true
 BNTX,BioNTech,software,shopify,2026-12-29,true
 BNTX,BioNTech,software,zendesk,2026-12-29,true
 BTDR,Bitdeer,ai_vendor,anthropic,2026-12-29,true
+BTDR,Bitdeer,ai_vendor,openai,2026-12-31,false
 BTDR,Bitdeer,ai_vendor,cursor,2026-12-29,true
 BTDR,Bitdeer,software,adobe,2026-12-29,true
 BTDR,Bitdeer,software,apple,2026-12-29,true
@@ -4482,6 +4484,7 @@ CB,Chubb Corp.,software,paloaltonetworks,2026-12-29,true
 CB,Chubb Corp.,software,postman,2026-12-29,true
 CB,Chubb Corp.,software,proofpoint,2026-12-29,true
 CB,Chubb Corp.,software,stripe,2026-12-29,true
+CB,Chubb Corp.,software,wiz,2026-12-31,false
 CHD,Church & Dwight,software,adobe,2026-12-29,true
 CHD,Church & Dwight,software,apple,2026-12-29,true
 CHD,Church & Dwight,software,atlassian,2026-12-29,true
@@ -13218,6 +13221,7 @@ NDAQ,"Nasdaq, Inc.",software,reachdesk,2026-12-29,true
 NDAQ,"Nasdaq, Inc.",software,remarkable,2026-12-29,true
 NDAQ,"Nasdaq, Inc.",software,smartsheet,2026-12-29,true
 NDAQ,"Nasdaq, Inc.",software,statuspage,2026-12-29,true
+NDAQ,"Nasdaq, Inc.",software,stripe,2026-12-31,false
 NDAQ,"Nasdaq, Inc.",software,work-accounts,2026-12-29,true
 NDAQ,"Nasdaq, Inc.",software,zoom,2026-12-29,true
 NTRA,Natera,ai_vendor,anthropic,2026-12-29,true
@@ -14135,6 +14139,7 @@ ORI,Old Republic International,software,cisco,2026-12-29,true
 ORI,Old Republic International,software,docusign,2026-12-29,true
 ORI,Old Republic International,software,google,2026-12-29,true
 ORI,Old Republic International,software,hubspot,2026-12-29,true
+ORI,Old Republic International,software,knowbe4,2026-12-31,false
 ORI,Old Republic International,software,microsoft-365,2026-12-29,true
 ORI,Old Republic International,software,azure,2026-12-29,true
 ORI,Old Republic International,software,proofpoint,2026-12-29,true
@@ -23831,6 +23836,7 @@ EGAN,eGain,software,zoom,2026-12-29,true
 LOCO,El Pollo Loco,ai_vendor,anthropic,2026-12-29,true
 LOCO,El Pollo Loco,software,apple,2026-12-29,true
 LOCO,El Pollo Loco,software,atlassian,2026-12-29,true
+LOCO,El Pollo Loco,software,docusign,2026-12-31,false
 LOCO,El Pollo Loco,software,dropbox,2026-12-29,true
 LOCO,El Pollo Loco,software,google,2026-12-29,true
 LOCO,El Pollo Loco,software,facebook,2026-12-29,true
@@ -24847,6 +24853,7 @@ KLIC,Kulicke & Soffa Industries,software,microsoft-365,2026-12-29,true
 KLIC,Kulicke & Soffa Industries,software,azure,2026-12-29,true
 KLIC,Kulicke & Soffa Industries,software,teamviewer,2026-12-29,true
 KURA,Kura Oncology,ai_vendor,openai,2026-12-29,true
+KURA,Kura Oncology,llms_txt,llms.txt,2026-12-31,false
 KURA,Kura Oncology,software,apple,2026-12-29,true
 KURA,Kura Oncology,software,axios,2026-12-29,true
 KURA,Kura Oncology,software,docusign,2026-12-29,true
@@ -25448,6 +25455,7 @@ NMAX,Newsmax Media,software,microsoft-365,2026-12-29,true
 NMAX,Newsmax Media,software,mimecast,2026-12-29,true
 NMAX,Newsmax Media,software,pinterest,2026-12-29,true
 NMAX,Newsmax Media,software,zoho,2026-12-29,true
+NIO,Nio Inc.,llms_txt,llms.txt,2026-12-31,false
 NIO,Nio Inc.,software,adobe,2026-12-29,true
 NIO,Nio Inc.,software,amazon-ses,2026-12-29,true
 NIO,Nio Inc.,software,apple,2026-12-29,true
@@ -27305,6 +27313,7 @@ VIAV,VIAVI Solutions,software,google,2026-12-29,true
 VIAV,VIAVI Solutions,software,hibp,2026-12-29,true
 VIAV,VIAVI Solutions,software,jamf,2026-12-29,true
 VIAV,VIAVI Solutions,software,microsoft-365,2026-12-29,true
+VIAV,VIAVI Solutions,software,azure,2026-12-31,false
 VIAV,VIAVI Solutions,software,parallels,2026-12-29,true
 VIAV,VIAVI Solutions,software,teamviewer,2026-12-29,true
 VICI,Vici Properties,ai_vendor,anthropic,2026-12-29,true
