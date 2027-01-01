@@ -2944,6 +2944,7 @@ BTDR,Bitdeer,software,slack,2026-12-29,true
 BTDR,Bitdeer,software,zendesk,2026-12-29,true
 BTDR,Bitdeer,software,zoom,2026-12-29,true
 BMNR,BitMine Immersion,ai_vendor,anthropic,2026-12-29,true
+BMNR,BitMine Immersion,software,amazon-ses,2027-01-01,false
 BMNR,BitMine Immersion,software,apple,2026-12-29,true
 BMNR,BitMine Immersion,software,hubspot,2026-12-29,true
 BMNR,BitMine Immersion,software,knowbe4,2026-12-29,true
@@ -3589,7 +3590,6 @@ BUR,Burford Capital,software,astro,2026-12-29,true
 BUR,Burford Capital,software,atlassian,2026-12-29,true
 BUR,Burford Capital,software,docusign,2026-12-29,true
 BUR,Burford Capital,software,google,2026-12-29,true
-BUR,Burford Capital,software,mimecast,2026-12-29,true
 BUR,Burford Capital,software,proofpoint,2026-12-29,true
 BUR,Burford Capital,software,salesforce,2026-12-29,true
 BUR,Burford Capital,software,teamviewer,2026-12-29,true
@@ -8541,6 +8541,7 @@ GCO,Genesco,software,mailgun,2026-12-29,true
 GCO,Genesco,software,microsoft-365,2026-12-29,true
 GCO,Genesco,software,mimecast,2026-12-29,true
 GCO,Genesco,software,smartsheet,2026-12-29,true
+GPC,Genuine Parts Company,ai_vendor,anthropic,2027-01-01,false
 GPC,Genuine Parts Company,ai_vendor,openai,2026-12-29,true
 GPC,Genuine Parts Company,ai_vendor,windsurf,2026-12-29,true
 GPC,Genuine Parts Company,software,apple,2026-12-29,true
@@ -11321,7 +11322,6 @@ LAMR,Lamar Advertising Company,software,microsoft-365,2026-12-29,true
 LAMR,Lamar Advertising Company,software,salesforce,2026-12-29,true
 LAMR,Lamar Advertising Company,software,smartsheet,2026-12-29,true
 LAMR,Lamar Advertising Company,software,workplace,2026-12-29,true
-LAMR,Lamar Advertising Company,software,zendesk,2026-12-29,true
 LW,Lamb Weston,ai_vendor,anthropic,2026-12-29,true
 LW,Lamb Weston,software,adobe,2026-12-29,true
 LW,Lamb Weston,software,apple,2026-12-29,true
@@ -14080,7 +14080,6 @@ OKTA,Okta,ai_vendor,anthropic,2026-12-29,true
 OKTA,Okta,llms_txt,llms.txt,2026-12-29,true
 OKTA,Okta,software,adobe,2026-12-29,true
 OKTA,Okta,software,apple,2026-12-29,true
-OKTA,Okta,software,astro,2026-12-29,true
 OKTA,Okta,software,atlassian,2026-12-29,true
 OKTA,Okta,software,canva,2026-12-29,true
 OKTA,Okta,software,docker,2026-12-29,true
@@ -14101,7 +14100,6 @@ OKTA,Okta,software,postman,2026-12-29,true
 OKTA,Okta,software,profound,2026-12-29,true
 OKTA,Okta,software,proofpoint,2026-12-29,true
 OKTA,Okta,software,safetyculture,2026-12-29,true
-OKTA,Okta,software,sinch,2026-12-29,true
 OKTA,Okta,software,smartsheet,2026-12-29,true
 OKTA,Okta,software,stripe,2026-12-29,true
 OKTA,Okta,software,twilio,2026-12-29,true
@@ -15667,6 +15665,7 @@ PSA,Public Storage,software,microsoft-365,2026-12-29,true
 PSA,Public Storage,software,postman,2026-12-29,true
 PSA,Public Storage,software,proofpoint,2026-12-29,true
 PSA,Public Storage,software,smartsheet,2026-12-29,true
+PUB,Publicis,ai_vendor,anthropic,2027-01-01,false
 PUB,Publicis,ai_vendor,openai,2026-12-29,true
 PUB,Publicis,ai_vendor,cursor,2026-12-29,true
 PUB,Publicis,software,atlassian,2026-12-29,true
@@ -17236,6 +17235,7 @@ SENS,Senseonics (United States),software,amazon-ses,2026-12-29,true
 SENS,Senseonics (United States),software,apple,2026-12-29,true
 SENS,Senseonics (United States),software,dropbox,2026-12-29,true
 SENS,Senseonics (United States),software,google,2026-12-29,true
+SENS,Senseonics (United States),software,hibp,2027-01-01,false
 SENS,Senseonics (United States),software,mailchimp,2026-12-29,true
 SENS,Senseonics (United States),software,microsoft-365,2026-12-29,true
 SENS,Senseonics (United States),software,mimecast,2026-12-29,true
@@ -18731,6 +18731,7 @@ TBLA,Taboola,software,atlassian,2026-12-29,true
 TBLA,Taboola,software,canva,2026-12-29,true
 TBLA,Taboola,software,google,2026-12-29,true
 TBLA,Taboola,software,google-workspace,2026-12-29,true
+TBLA,Taboola,software,stripe,2027-01-01,false
 TBLA,Taboola,software,yahoo,2026-12-29,true
 TTWO,Take-Two Interactive,ai_vendor,anthropic,2026-12-29,true
 TTWO,Take-Two Interactive,ai_vendor,openai,2026-12-29,true
@@ -24516,6 +24517,7 @@ HMY,Harmony Gold,software,mimecast,2026-12-29,true
 HAYW,Hayward Industries,ai_vendor,anthropic,2026-12-29,true
 HAYW,Hayward Industries,software,adobe,2026-12-30,false
 HAYW,Hayward Industries,software,apple,2026-12-29,true
+HAYW,Hayward Industries,software,box,2027-01-01,false
 HAYW,Hayward Industries,software,google,2026-12-29,true
 HAYW,Hayward Industries,software,microsoft-365,2026-12-29,true
 HAYW,Hayward Industries,software,pinterest,2026-12-29,true

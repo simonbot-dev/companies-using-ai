@@ -223,7 +223,7 @@ BCS,NYSE,Barclays,barclays.co.uk,United Kingdom,312069,Q245343,FTSE 100,,,false,
 BDEV,London Stock Exchange,Barratt Developments,barrattdevelopments.co.uk,United Kingdom,,Q591090,FTSE 100,,,,
 BAS,Frankfurt Stock Exchange,BASF,basf.com,Germany,,Q9401,DAX|EURO STOXX 50,anthropic,,false,false
 BSET,Nasdaq,Bassett Furniture,bassettfurniture.com,United States,10329,Q4868109,,anthropic,,false,false
-BBWI,NYSE,Bath & Body Works,bathandbodyworks.com,United States,701985,Q931354,S&P 500,,,false,
+BBWI,NYSE,Bath & Body Works,bathandbodyworks.com,United States,701985,Q931354,S&P 500,,,false,false
 BAX,NYSE,Baxter International,baxter.com,United States,10456,Q761965,S&P 500,,Amazonbot|Applebot-Extended|Bytespider|CCBot|ClaudeBot|GPTBot|Google-Extended|Meta-ExternalAgent|anthropic-ai|cohere-ai,false,
 BAYN,Frankfurt Stock Exchange,Bayer,bayer.com,Germany,,Q152051,DAX|EURO STOXX 50,anthropic|perplexity,,,
 BCE,NYSE,BCE Inc.,bce.ca,Canada,718940,Q24525746,,,,false,false
@@ -723,7 +723,7 @@ GD,NYSE,General Dynamics,gd.com,United States,40533,Q502940,S&P 500,,,false,fals
 GIS,NYSE,General Mills,generalmills.com,United States,40704,Q629998,S&P 500,,,false,false
 GM,Nasdaq,General Motors,gm.com,United States,1467858,Q81965,S&P 500,anthropic|openai|cursor,,,
 GCO,NYSE,Genesco,genesco.com,United States,18498,Q5532704,,openai,,false,true
-GPC,NYSE,Genuine Parts Company,genpt.com,United States,40987,Q5533818,S&P 500,openai|windsurf,,false,false
+GPC,NYSE,Genuine Parts Company,genpt.com,United States,40987,Q5533818,S&P 500,anthropic|openai|windsurf,,false,false
 GNW,NYSE,Genworth Financial,genworth.com,United States,1276520,Q1502712,,,,false,true
 GEO,NYSE,GEO Group,geogroup.com,United States,923796,Q1502794,,anthropic,,false,false
 GERN,Nasdaq,Geron Corporation,geron.com,United States,886744,Q5552410,,anthropic,,false,true
@@ -791,7 +791,7 @@ HOS,NYSE,Helix Energy Solutions Group,helixesg.com,United States,866829,Q5706267
 HLE,Frankfurt Stock Exchange,Hella,hella.com,Germany,,Q452726,MDAX,,,false,
 HFG,Frankfurt Stock Exchange,HelloFresh,hellofresh.com,Germany,,Q23014836,SDAX,anthropic|cursor,,false,false
 HP,NYSE,Helmerich & Payne,hpinc.com,United States,46765,Q19604418,,,,false,true
-HEN3,Frankfurt Stock Exchange,Henkel KGaA,henkel.com,Germany,,Q276507,DAX,,,,
+HEN3,Frankfurt Stock Exchange,Henkel KGaA,henkel.com,Germany,,Q276507,DAX,,,false,false
 HSIC,Nasdaq,Henry Schein,henryschein.com,United States,1000228,Q905086,S&P 500,anthropic|openai|lovable,,false,false
 HAG,Frankfurt Stock Exchange,Hensoldt AG,hensoldt.net,Germany,,Q21236526,MDAX|TecDAX,,,false,false
 HLF,NYSE,Herbalife,herbalife.com,United States,1180262,Q572948,,anthropic,,false,
@@ -1058,7 +1058,7 @@ MBI,NYSE,MBIA,mbia.com,United States,814585,Q1371852,,,GPTBot,false,false
 MKC,NYSE,McCormick & Company,mccormickcorporation.com,United States,63754,Q1915049,S&P 500,,,false,false
 MCD,NYSE,McDonald's,mcdonalds.com,United States,63908,Q38076,Dow Jones|S&P 500,,,,
 MCK,NYSE,McKesson Corporation,mckesson.com,United States,927653,Q570473,S&P 500,anthropic,,false,false
-STGW,Nasdaq,MDC Partners,mdc-partners.com,Canada,876883,Q539056,,,,,
+STGW,Nasdaq,MDC Partners,mdc-partners.com,Canada,876883,Q539056,,,,true,
 MED,NYSE,Medifast,medifast1.com,United States,910329,Q6806861,,,,,
 MDT,NYSE,Medtronic plc,medtronic.com,Republic of Ireland,1613103,Q642189,S&P 500,anthropic|cursor,,false,false
 2269,Tokyo Stock Exchange,Meiji Holdings,meiji.com,Japan,,Q11512295,Nikkei 225,,,,
@@ -1333,7 +1333,7 @@ PUK,NYSE,Prudential plc,prudentialplc.com,United Kingdom,1116578,Q1374135,FTSE 1
 PTCT,Nasdaq,PTC Therapeutics,ptcbio.com,United States,1070081,Q7120959,,cursor,,false,false
 PEG,NYSE,Public Service Enterprise Group,pseg.com,United States,788784,Q930919,S&P 500,openai,,,
 PSA,NYSE,Public Storage,publicstorage.com,United States,1393311,Q1156045,S&P 500,,,false,true
-PUB,Euronext Paris,Publicis,publicisgroupe.com,France,,Q1537378,CAC 40,openai|cursor,,false,false
+PUB,Euronext Paris,Publicis,publicisgroupe.com,France,,Q1537378,CAC 40,anthropic|openai|cursor,,false,false
 PHM,NYSE,PulteGroup,pulte.com,United States,822416,Q7259716,S&P 500,openai|cursor,,false,false
 PBYI,Nasdaq,Puma Biotechnology,pumabiotechnology.com,United States,1401667,Q28877490,,,,false,false
 P,NYSE,Pure Storage,purestorage.com,United States,1474432,Q7261135,,anthropic|openai|cursor,,false,false
@@ -2025,7 +2025,7 @@ COTY,NYSE,Coty,coty.com,United States,1024305,Q1104787,,,,false,false
 CR,NYSE,Crane Co.,craneco.com,United States,1944013,Q5182000,,,,false,true
 CRCT,Nasdaq,Cricut,cricut.com,United States,1828962,Q5185100,,anthropic|openai,,false,true
 CSW,NYSE,CSW Industrials,csw.com,United States,1624794,Q141040653,,,,,false
-CGEM,Nasdaq,Cullinan Oncology,cullinanoncology.com,United States,1789972,Q124031426,,,,,
+CGEM,Nasdaq,Cullinan Oncology,cullinanoncology.com,United States,1789972,Q124031426,,,,false,false
 CW,NYSE,Curtiss-Wright,curtisswright.com,United States,26324,Q1138291,,,,false,false
 CTSO,Nasdaq,Cytosorbents,cytosorbents.com,,1175151,Q17182820,,anthropic,,false,true
 DAKT,Nasdaq,Daktronics,daktronics.com,United States,915779,Q1157767,,,,false,false
