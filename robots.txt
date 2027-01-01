@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://simonbot-dev.github.io/companies-using-ai/sitemap.xml

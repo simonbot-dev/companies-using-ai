@@ -1,0 +1,16 @@
+# AI Footprint
+
+> Public evidence of AI use at 2447 listed companies, read daily from DNS records and robots.txt files. Free data, CC BY 4.0.
+
+A record shows that a company once verified its domain with a vendor. It does not prove a contract, seats or current use.
+
+- [All data as JSON](https://simonbot-dev.github.io/companies-using-ai/data/latest.json)
+- [Companies as CSV](https://simonbot-dev.github.io/companies-using-ai/data/companies.csv)
+- [Change log](https://simonbot-dev.github.io/companies-using-ai/changes/)
+- [Method and limits](https://simonbot-dev.github.io/companies-using-ai/about/)
+- [Listed companies using Anthropic](https://simonbot-dev.github.io/companies-using-ai/vendor/anthropic/)
+- [Listed companies using OpenAI](https://simonbot-dev.github.io/companies-using-ai/vendor/openai/)
+- [Listed companies using Cursor](https://simonbot-dev.github.io/companies-using-ai/vendor/cursor/)
+- [Listed companies using Perplexity](https://simonbot-dev.github.io/companies-using-ai/vendor/perplexity/)
+- [Listed companies using Lovable](https://simonbot-dev.github.io/companies-using-ai/vendor/lovable/)
+- [Listed companies using GC AI](https://simonbot-dev.github.io/companies-using-ai/vendor/gc-ai/)
